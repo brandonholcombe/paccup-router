@@ -42,7 +42,9 @@ os.makedirs(CACHE, exist_ok=True)
 
 RACE = "paccup2026"
 CACHE_TTL = 3600  # seconds; heavy results are recomputed at most hourly
-ROLLING_TTL = 6 * 3600  # rolling optimal is ~40 routes/boat; recompute sparingly
+ROLLING_TTL = 12 * 3600  # rolling optimal is ~40 routes/boat; a full-fleet warm pass
+# takes hours, so keep results fresh well past one pass — otherwise the warmer treadmills,
+# re-computing entries that expire before the pass even finishes and never goes idle.
 
 app = FastAPI(title="PacCup Router API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -499,6 +501,33 @@ async def _maybe_start_poller():
 
     asyncio.create_task(loop())
     print(f"[warmer] background fleet warm every {interval}s (rolling={warm_rolling})")
+
+
+# The map overlays (wind/temp/pressure + ocean current) are cheap and change slowly,
+# but they're re-fetched from Open-Meteo on a cold hit (7-9s). They live on their own
+# short cadence — decoupled from the multi-hour rolling grind — so toggling an overlay
+# is always instant. They don't touch the heavy semaphore, so the rolling warmer never
+# starves them. Cadence must stay under CACHE_TTL (1h) to keep them permanently warm.
+@app.on_event("startup")
+async def _maybe_start_overlay_warmer():
+    if os.environ.get("PACCUP_POLL") == "0":
+        return
+    import asyncio
+    interval = int(os.environ.get("PACCUP_OVERLAY_INTERVAL", "1200"))  # 20 min
+    from .refresh import warm_overlays
+
+    async def loop():
+        while True:
+            try:
+                n = await asyncio.get_event_loop().run_in_executor(None, warm_overlays)
+                if n:
+                    print(f"[warmer] overlays warmed ({n}/2)")
+            except Exception as e:
+                print(f"[warmer] overlays {e}")
+            await asyncio.sleep(interval)
+
+    asyncio.create_task(loop())
+    print(f"[warmer] overlay warm every {interval}s")
 
 
 # --- static frontend (mounted last so /api wins) ---------------------------
