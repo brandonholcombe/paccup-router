@@ -1,0 +1,9 @@
+# Router + weather (Milestones 2-3). Ingest/decoder path (Milestone 1) is stdlib-only.
+weatherrouting==0.2.3
+numpy>=1.26
+# ORR cert polar extraction tool
+pdfplumber>=0.11
+# API server (Milestone 5 — frontend backend)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+global-land-mask>=1.0  # keep isochrone routes off land

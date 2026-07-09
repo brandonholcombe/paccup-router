@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PacCup Router</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <aside id="panel">
+    <div id="sheet-handle">
+      <span class="grip"></span>
+      <span class="sh-label">Controls</span>
+      <span class="sh-hint">tap</span>
+    </div>
+    <header>
+      <div class="eyebrow">Pacific Cup 2026 · optimal vs. actual</div>
+      <h1>PacCup Router</h1>
+      <div class="sub" id="racemeta">loading…</div>
+    </header>
+
+    <section class="block">
+      <h2>Boat</h2>
+      <select id="boatsel"></select>
+      <div id="metrics" class="metrics"></div>
+    </section>
+
+    <section class="block">
+      <h2>Overlays</h2>
+      <div class="toggles">
+        <label class="tog"><input type="checkbox" id="t-wind" /> <span>Wind (GFS)</span></label>
+        <label class="tog"><input type="checkbox" id="t-current" /> <span>Current (marine)</span></label>
+        <label class="tog"><input type="checkbox" id="t-temp" /> <span>Sea-surface temp</span></label>
+        <label class="tog"><input type="checkbox" id="t-waves" /> <span>Waves (height + dir)</span></label>
+        <label class="tog"><input type="checkbox" id="t-pressure" /> <span>Pressure (the High)</span></label>
+        <label class="tog"><input type="checkbox" id="t-fleet" checked /> <span>Fleet tracks</span></label>
+        <label class="tog"><input type="checkbox" id="t-optimal" checked /> <span>Optimal route</span></label>
+        <label class="tog"><input type="checkbox" id="t-physics" checked /> <span>+ currents &amp; waves</span></label>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Standings</h2>
+      <select id="divsel"></select>
+      <select id="sortsel">
+        <option value="corr_time_lost_h">Corrected Time Lost</option>
+        <option value="eta_hours">Optimal time to finish</option>
+        <option value="dist_to_finish_nm">Distance to finish</option>
+        <option value="sailed_nm">Distance sailed</option>
+      </select>
+      <div id="leaderboard" class="lb">computing…</div>
+    </section>
+
+    <footer id="foot"></footer>
+  </aside>
+
+  <div id="timeline">
+    <button id="play" title="Play / pause">▶</button>
+    <input type="range" id="scrub" min="0" max="1000" value="1000" />
+    <div id="clock" class="mono">—</div>
+    <select id="speed" title="Playback speed">
+      <option value="20">Fast</option>
+      <option value="45" selected>Medium</option>
+      <option value="90">Slow</option>
+    </select>
+  </div>
+
+  <div id="hud">
+    <div class="hud-boat" id="hud-boat">—</div>
+    <div class="hud-sub" id="hud-sub"></div>
+    <div class="hud-grid">
+      <div><b id="h-cog">—</b><small>heading</small></div>
+      <div><b id="h-sog">—</b><small>speed kt</small></div>
+      <div><b id="h-dtf">—</b><small>to finish nm</small></div>
+      <div><b id="h-prog">—</b><small>complete</small></div>
+      <div class="wide"><b id="h-etf">—</b><small>est. finish (optimal route)</small></div>
+      <div class="wide" id="h-etf-phys-wrap" style="display:none"><b id="h-etf-phys">—</b><small>est. finish (+ currents &amp; waves)</small></div>
+      <div class="wide"><b id="h-lastfix">—</b><small>last data received<span id="h-lastago"></span></small></div>
+    </div>
+  </div>
+
+  <div id="tooltip"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

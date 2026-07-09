@@ -1,0 +1,23 @@
+# Applied once to the argocd namespace (kept here for reference). ArgoCD then
+# watches this repo's K8s/ dir and keeps the paccup namespace in sync.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: paccup-router
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/brandonholcombe/paccup-router.git
+    path: K8s
+    targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: paccup
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true

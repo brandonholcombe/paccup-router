@@ -1,0 +1,26 @@
+# secrets — never commit
+.env
+.secrets/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# generated data (rebuilt from YB + Open-Meteo)
+data/positions.db
+data/positions.db-wal
+data/positions.db-shm
+data/cache/
+data/wx_cache/
+data/yb_cache/
+data/yb_archive/
+data/routes/
+
+# frontend build
+frontend/node_modules/
+frontend/dist/
+
+# os
+.DS_Store
+_cleanup/

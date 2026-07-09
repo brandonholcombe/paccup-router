@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paccup-router
+  namespace: paccup
+  labels:
+    app: paccup-router
+spec:
+  replicas: 1                    # SQLite + single-writer fleet warmer -> one pod
+  strategy:
+    type: Recreate              # RWO volume: never two pods on it at once
+  selector:
+    matchLabels:
+      app: paccup-router
+  template:
+    metadata:
+      labels:
+        app: paccup-router
+    spec:
+      initContainers:
+        # seed the fleet polars + positions snapshot onto the volume on first
+        # boot; -n never clobbers runtime data (positions.db, caches) on restart.
+        - name: seed-data
+          image: bholcombe/paccup-router:latest
+          command: ["sh", "-c", "cp -rn /app/seed/. /data/ 2>/dev/null || true; echo seeded:; ls -la /data"]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      containers:
+        - name: app
+          image: bholcombe/paccup-router:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: OPENMETEO_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: paccup-secrets
+                  key: OPENMETEO_API_KEY
+            - name: PACCUP_POLL            # keep the whole fleet warm
+              value: "1"
+            - name: PACCUP_WARM_ROLLING    # full warming (rolling wind + physics)
+              value: "1"
+            - name: PACCUP_POLL_INTERVAL
+              value: "900"
+            - name: PACCUP_HEAVY_CONCURRENCY
+              value: "1"
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 40
+            periodSeconds: 30
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "768Mi"
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: paccup-data

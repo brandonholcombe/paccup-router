@@ -1,0 +1,659 @@
+
+
+
+
+
+
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-M9ENSZ3CZ0');
+
+
+
+
+
+Regatta Management Solutions - Race Registration System - ORR Cert Form
+
+
+
+
+
+
+
+
+
+
+
+
+EVENTS LIST Find Me? Login Support Certificate Units: English HINT: Any heading in blue typeface can be clicked on to see a full definition of the term. (help) Data Offshore Polars Short Course Polars Ratings Line Drawing Glossary   Certification #: US43155-1 Issue Date: 07/02/2026 Build Date: 11/04/2023 Measure Date: 04/09/2024 Float Date: 04/22/2026 LOA: 10.966 ft Beam Max: 3.818 ft   Total Inventory: 160.8 lbs Life Raft Wt: 41.0 lbs Emer. Steer Wt: 4.3 lbs ORR Type: Shorthanded Valid Year: 2026 Owner(s): Devanneaux, Charles Class: Beneteau First 36 Builder: Beneteau Measurement: Full Measured Rig Type: Fractional Sloop Prop Type: 2 Blade Folding Strut Drive Comment: Short Handed Keel Type: Fixed Hull Const: Cored Mast Const: Carbon Offset File: RAHAN_NewBow.off RAHAN   USA3637 © Copyright: 2026 Offshore Racing Association and Regatta Management Solutions
+Critical Configuration Items Rated Crew Wgt.: 170 lbs LPS(limit of posittive stability): 120.6 ° Asymmetric Spin: Yes Narrow Asym (.75 Yes Base Crew Wgt.: 698 lbs Stab Index: 113.9 ° Tack: Centerline Narrow Asym Tack: Centerline Symmetric Spin: No Large Roach Headsail (.51 No Leeward Outrigger (used ONLY with Genoa/Jib): No Stored Power: No General Purpose Handicap(GPH): 563.5 SpM 2026 Offshore Racing Rule Certificate Data Mizzen Mast
+MDT1Y: 0.000 ft MDL1Y: 0.000 ft MDL2Y: 0.000 ft MDT2Y: 0.000 ft TLY: 0.000 ft Mizzen Rig EB: 0.000 ft PY: 0.000 ft EY: 0.000 ft BASY: 0.000 ft Centerboard
+ECM: 0.000 ft KCDA: 0.000 ft CBRA: 0.000 ft CBMC: 0.000 ft CBTC: 0.000 ft WCBA: 0.000 lbs CBDA: 0.000 ft WCBB: 0.000 lbs CBDB: 0.000 ft Moveable Ballast Cant Axis Angle: 0.00 ° Cant Axis Z: 0.00 ft Canting Angle: 0.0 ° List Angle: 0.0 ° Water Ballast: 0 lbs Trim Water Ball: 0.000 ft³ DSS Type Board
+DSS Span: 0.000 ft DSS Chord: 0.000 ft DSS Thick: 0.000 ft DSS Angle: 0.000 ° DSS Offset: 0.000 ft This space is reserved for additional data shown for boats with mizzen rigs, centerboards, moveable ballast or DSS.
+Mainsail Desc: Mainsail MHB: 0.140 ft MUW: 1.190 ft MTW: 2.060 ft MHW: 3.240 ft MQW: 4.060 ft Area: 45.1 ft² Rated Area: 45.1 ft² Main Wt: 24.7 lbs Mizzen Desc: MHBY: 0.000 ft MUWY: 0.000 ft MTWY: 0.000 ft MHWY: 0.000 ft MQWY: 0.000 ft Area: 0.0 ft² Area: 0.0 ft² Mizzen Staysail Desc:: YSHF: 0.000 ft YSHW: 0.000 ft YSFL: 0.000 ft Area: 0.0 ft² Rated Area: 0.0 ft² Genoa/Jib Desc: J2+4 HLP: 5.020 ft HLU: 14.450 ft HHB: 0.080 ft HUW: 0.650 ft HTW: 1.250 ft HHW: 2.500 ft HQW: 3.770 ft HLE: 13.350 ft Area: 36.3 ft² Rated Area: 36.3 ft² Large Roach Headsail Desc: HLP: 0.000 ft HLU: 0.000 ft HHB: 0.000 ft HUW: 0.000 ft HTW: 0.000 ft HHW: 0.000 ft HQW: 0.000 ft SHW: 0.000 ft SFL: 0.000 ft HLE: 0.000 ft Area: 0.0 ft² Rated Area: 0.0 ft² Spinnaker Desc: SL: 0.000 ft SMW: 0.000 ft SF: 0.000 ft Area: 0.0 ft² Area Symm: 0.0 ft² Asym Desc: Yellow A2 2.5 SLU: 18.300 ft SLE: 15.600 ft SHW: 9.380 ft SFL: 9.870 ft Area: 133.9 ft² Rated Area: 133.9 ft² Narrow Asym Desc: C5 SLU: 15.17 ft SLE: 13.30 ft SHW: 6.55 ft SFL: 8.71 ft Area: 82.8 ft² Rated Area: 96.1 ft² Measurement Trim SFFP: 0.817 ft SAFP: 10.830 ft FFM: 1.469 ft FAM: 1.031 ft SG: 1.025 Disp Empty: 4,192 lbs LCB: 6.044 ft VCGD: -0.086 ft VCGM: -0.029 ft Wetted Area: 25.1 ft² Draft: 2.581 ft ECE: 0.000 ft LSM0: 9.956 ft RMC: 147.3 ft·lbs Sink/Float: 208.9 lb/in MTCT: 114.87 ft·lbs/in Sailing Trim FF: 1.445 ft FA: 1.003 ft Disp Sailing: 4,767 lbs LCB: 6.089 ft VCGM: 0.055 ft Wetted Area: 26.5 ft² Draft: 2.609 ft Rated Length: 10.342 ft LSM1: 10.338 ft LSM3: 10.685 ft LSM4: 11.374 ft RM2: 161.1 ft·lbs RM20: 137.9 ft·lbs RM40: 98.3 ft·lbs RM60: 70.5 ft·lbs RM90: 35.1 ft·lbs Rig I: 13.930 ft J: 4.845 ft SFJ: 0.000 ft P: 14.704 ft E: 5.100 ft BAS: 1.313 ft MW: 0.190 ft GO: 0.205 ft FSP: 0.000 ft MDL1: 0.190 ft MDT1: 0.112 ft MDL2: 0.164 ft MDT2: 0.105 ft TL: 1.030 ft Mast Wt: 103.1 lbs Mast CG: 6.342 ft Sail Tack & Head IG: 13.930 ft ISPA: 15.909 ft JG: 4.845 ft SPL: 0.000 ft TPS: 6.993 ft ISP: 15.909 ft JLRH: 0.000 ft ILRH: 0.000 ft Sprit Angle Max: 0.0 ° Sprit Pivot: 0.00 ft TPSN: 6.99 ft ISPN: 15.91 ft Rig/Sail Configuration Whisker Pole: No Fstay Adj: Via Backstay Inner Fst Adj: None Propeller Prop Dia.: 0.400 ft PBW: 0.122 ft Twin Prop: No Prop Install: Strut Drive EDL: 3.156 ft ESL: 0.000 ft PHD: 0.000 ft PHL: 0.000 ft PSA: 0.0 ° PSD: 0.000 ft ST1: 0.060 ft ST2: 0.180 ft ST3: 0.180 ft ST4: 0.110 ft ST5: 0.255 ft PIPA: 0.0056 ft² RAHAN   USA3637 © Copyright: 2026 Offshore Racing Association and Regatta Management Solutions
+2026 Offshore Racing Rule Certificate Polars Table of Boat Speed Polars (knots)* (at True Wind Angles) True Wind Speed 4 kts 6 kts 8 kts 10 kts 12 kts 14 kts 16 kts 20 kts 24 kts
+Up Angle 46.3° 44.4° 43.1° 39.7° 37.7° 36.5° 36.5° 35.8° 35.9°
+Speed Upkts 3.73 5.16 6.24 6.57 6.72 6.82 6.89 7.03 7.12
+52° 4.08 5.72 6.89 7.30 7.52 7.67 7.78 7.95 8.04
+60° 4.46 6.16 7.20 7.58 7.80 7.95 8.07 8.25 8.36
+75° 4.92 6.74 7.50 7.96 8.20 8.39 8.58 8.90 9.15
+90° 5.23 7.02 7.82 8.26 8.63 8.95 9.22 9.71 10.15
+110° 4.89 6.92 7.87 8.52 9.08 9.56 10.03 10.89 11.60
+120° 4.78 6.68 7.76 8.53 9.11 9.65 10.35 11.42 12.28
+135° 4.30 6.05 7.21 7.88 8.48 9.20 10.13 11.80 13.15
+150° 3.08 4.55 5.79 6.84 7.52 8.10 8.69 10.24 12.55
+165° 2.37 3.60 4.73 5.77 6.70 7.37 7.93 9.04 10.51
+180° 2.11 3.23 4.28 5.26 6.17 6.95 7.53 8.53 9.69
+Speed Dnkts 4.09 5.71 6.75 6.88 7.20 7.52 7.92 11.85 13.63
+Dn Angle 138.7° 139.4° 141.5° 149.4° 155.8° 161.5° 165.1° 139.6° 145.0°
+* Speed through the water. Available as a Performance Package from the Offshore Racing Association with detailed polar charts and files to upload into popular tactical programs. Go to: https://offshoreracingrule.org/orr/polar-package " Table of Time Allowances (sec/mile)* True Wind Speed 4 kts 6 kts 8 kts 10 kts 12 kts 14 kts 16 kts 20 kts 24 kts
+Up Angle 46.3 44.4 43.1 39.7 37.7 36.5 36.5 35.8 35.9
+VMG Upkts 1,394.7 976.1 789.6 712.3 676.6 657.1 649.8 631.3 624.6
+52° 881.3 629.3 522.3 492.9 478.6 469.6 462.6 452.7 447.6
+60° 807.1 584.7 500.2 474.8 461.7 453.0 446.1 436.2 430.6
+75° 731.4 534.2 479.8 452.5 439.3 428.9 419.6 404.3 393.6
+90° 688.1 513.0 460.5 435.8 417.4 402.3 390.4 370.8 354.8
+110° 736.8 520.0 457.5 422.5 396.7 376.7 358.8 330.6 310.4
+120° 753.0 538.6 463.8 421.8 395.0 372.9 347.7 315.2 293.1
+135° 837.9 595.2 499.2 456.6 424.5 391.3 355.2 305.1 273.8
+150° 1,014.3 719.2 590.2 526.1 478.5 444.2 414.2 345.7 279.1
+165° 1,131.3 802.2 658.3 586.8 529.8 487.8 454.1 385.6 311.3
+VMG Dnkts 1,171.2 830.5 681.5 607.5 548.5 505.0 470.1 399.2 322.3
+Dn Angle 138.7 139.4 141.5 149.4 155.8 161.5 165.1 139.6 145.0
+* Sec/mile rating assume gybing downwind when target angles are deeper than best VMG angles. RAHAN   USA3637 © Copyright: 2026 Offshore Racing Association and Regatta Management Solutions
+2026 Offshore Racing Rule Certificate Polars The polars on the following tables include the effects of interactions between boats when racing in close proximity throughout the duration of the race. Table of Boat Speed Polars (knots)* (at True Wind Angles) True Wind Speed 4 kts 6 kts 8 kts 10 kts 12 kts 14 kts 16 kts 20 kts 24 kts
+Up Angle 46.3° 44.4° 43.1° 39.7° 37.7° 36.5° 36.0° 35.8° 35.9°
+Speed Upkts 3.72 5.14 6.23 6.55 6.71 6.80 6.88 7.02 7.12
+52° 4.07 5.71 6.88 7.29 7.51 7.66 7.77 7.95 8.04
+60° 4.45 6.15 7.19 7.57 7.79 7.94 8.06 8.25 8.36
+75° 4.92 6.74 7.50 7.95 8.19 8.39 8.58 8.90 9.14
+90° 5.23 7.02 7.82 8.26 8.62 8.95 9.22 9.70 10.14
+110° 4.88 6.92 7.87 8.52 9.07 9.55 10.03 10.89 11.59
+120° 4.78 6.68 7.76 8.53 9.11 9.65 10.35 11.42 12.28
+135° 4.30 6.05 7.21 7.88 8.48 9.20 10.13 11.80 13.15
+150° 3.08 4.55 5.79 6.84 7.52 8.10 8.69 10.24 12.55
+165° 2.37 3.60 4.73 5.77 6.70 7.37 7.93 9.04 10.51
+180° 2.11 3.23 4.28 5.26 6.17 6.95 7.53 8.53 9.69
+Speed Dnkts 4.09 5.71 6.75 6.88 7.20 7.52 7.92 11.85 13.63
+Dn Angle 138.7° 139.4° 141.5° 149.4° 155.8° 161.5° 165.1° 139.6° 145.0°
+* Speed through the water. Available as a Performance Package from the Offshore Racing Association with detailed polar charts and files to upload into popular tactical programs. Go to: https://offshoreracingrule.org/orr/polar-package " Table of Time Allowances (sec/mile)* True Wind Speed 4 kts 6 kts 8 kts 10 kts 12 kts 14 kts 16 kts 20 kts 24 kts
+Up Angle 46.3 44.4 43.1 39.7 37.7 36.5 36.0 35.8 35.9
+VMG Upkts 1,399.4 979.1 791.8 714.2 678.2 658.4 646.9 632.0 624.9
+52° 883.7 630.8 523.4 493.7 479.3 470.2 463.1 453.1 447.8
+60° 808.5 585.5 500.9 475.4 462.2 453.4 446.5 436.5 430.8
+75° 731.8 534.4 480.1 452.7 439.5 429.1 419.8 404.5 393.8
+90° 688.4 513.2 460.6 436.0 417.5 402.5 390.5 371.0 355.0
+110° 737.0 520.1 457.6 422.6 396.8 376.8 358.9 330.6 310.5
+120° 753.2 538.8 463.9 421.9 395.1 373.0 347.8 315.3 293.2
+135° 838.0 595.3 499.2 456.7 424.6 391.3 355.3 305.2 273.8
+150° 1,014.4 719.3 590.3 526.1 478.5 444.3 414.2 345.8 279.1
+165° 1,131.4 802.3 658.4 586.8 529.8 487.8 454.1 385.7 311.3
+VMG Dnkts 1,171.3 830.6 681.6 607.5 548.5 505.0 470.1 399.3 322.3
+Dn Angle 138.7 139.4 141.5 149.4 155.8 161.5 165.1 139.6 145.0
+* Sec/mile rating assume gybing downwind when target angles are deeper than best VMG angles. Custom Ratings (TCF)  ORA works with OA's to create custom ratings for your race course and wind conditions. TOT (Spin)
+
+Chicago Mac Upwind
+Chicago Mac AP
+Chicago Mac Offwind
+Bayview Mac
+California Offshore
+Pacific Cup
+Transpac (Approx.)
+Puerto Vallarta
+Cabo San Lucas
+Acapulco WW/LW
+Acapulco Random
+Acapulco WW/LW5
+Acapulco Stat Fit
+San Francisco Bay
+
+General Ratings (TCF) TOT (Spin)
+
+Ocean Non Spinnaker
+Offshore Offwind
+
+GPH Rating (SPM) TOD (Spin)
+
+GPH
+
+Performance Metrics SA/D Dnwind: 64.26 SA/D Average: 46.75 SA/D Upwind: 29.24 D/Length: 120.1 Ave Perf Screen: 38.9 Ratings by Wind Speed (TCF) TOT (Spin)
+Light Medium Heavy
+Closed Course
+WL 50/50
+WL 60/40
+
+Performance Curve Scoring (PCS) Ratings (SPM) TOD (Spin)
+6kt 8kt 10kt 12kt 16kt 20kt 24kt
+Closed Course
+WL 50/50
+WL 60/40
+Newport to Bermuda
+Marion to Bermuda
+
+RAHAN   USA3637 © Copyright: 2026 Offshore Racing Association and Regatta Management Solutions
+2026 Offshore Racing Rule Certificate Ratings RAHAN   USA3637 © Copyright: 2026 Offshore Racing Association and Regatta Management Solutions
+2026 Offshore Racing Rule Certificate Line Drawing : Search:
+
+Label
+Definition
+Values
+
+
+
+bcd
+Boat Data
+ACTIVE length
+NARR USED text
+MEASURE DATE date
+FLOAT DATE date
+ORR CERTIFICATE NUMBER text
+ANCHOR WT Total weight of the Anchor, Chain and Rode. weight
+BDY length
+BOOM MATERIAL ● Not Carbon,
+● Carbon,
+
+EB length
+GO length
+IG The height of highest Genoa/Jib termination point above the sheer line. length
+ILRH The height of Large Roach HeadsailÂ termination point above the sheer line. length
+ISP The height of highest spinnaker termination pointÂ above the shear line. length
+ISPA The height of highest spinnaker termination point above the shear line. length
+IY length
+JUMPERS length
+LOA The overall length of the boat including the whole hull. Do not include spars or projections fixed to the hull such as chainplates, bowsprits, boomkins, pulpits, etc.. length
+LWL The length of the hull at the waterline. length
+ALT ISP length
+ANCHOR DIST length
+BALY length
+BEAM MAX The maximum width (beam) of the boat measured at deck level at the widest point between the port and starboard sides. length
+SA/D DNWIND A sailboat metric for express a Power to Drag ratio. Downwind SA/D = Downwind Sail Area/(displacement)^.667 number
+J The distance between the front of the mast and the headstay termination onÂ the deck at the sheer line. length
+JG The distance between the front of the mast and the Jib/Genoa tack point on the deck at the sheer line. length
+JLRH The distance between the front of the mast and the Large Roach HeadsailÂ tack point at the sheer line. length
+MW length
+PY The distance between colored bands on the mizzen mast, or the maximum luff length of the Mizzen. length
+SPL The length of the spinnaker pole (or whisker pole), when it is attached on the mast, and set in a horizontal position fore and aft, measured from the forward face of the mast to the forward most point of the pole and fittings. length
+NUM. OF SPREADERS number
+HOLLOW TAPER number
+WHISKER POLE LEN length
+SA/D AVERAGE number
+BASY length
+CREW The aggregate weight of the crew in lightweight clothing used in the calculations of ratings. weight
+EY The distance between colored bands on the boom, or the maximum foot length of the Mizzen. length
+NUM. OF RUNNERS number
+JIB ROLLER FURLING Does the genoa/jib (headsail) use a roller furling device? ● Yes,
+● No,
+● Yes Above Deck,
+● Yes Below Deck,
+
+P The distance between colored bands on the mast, or the maximum luff length of the Mainsail. length
+RIG TYPE The type (style) of rig the boat uses. text
+SA/D UPWIND number
+RIG TYPE The type (style) of rig the boat uses. text
+E The distance betweenÂ theÂ colored bands on the boom, or the maximum foot length of the Mainsail. length
+FSP length
+JIB FURLER WEIGHED Does the Jib roller furl get included in the mast weight ● No,
+● NOT weighed with Mast,
+● Weighed with Mast,
+
+STAB INDEX degree
+DAT FILE
+TACK Where is the Narrow Asymmetric Spinnaker tacked? ● Moveable Pole,
+● Centerline,
+● Articulating Sprit,
+● --pick one--,
+
+D/LENGTH Boat Metric for comparing designs and Speed. DLR = Displacement/(LWL)^3 text
+DISPLACEMENT The total weight (displacement) of the boat. Enter either the manufacturers published data or, if the boat has been weighed, the actual measured weight. weight
+MAIN ROLLER FURLING Does the Main use a roller furling device? ● No,
+● Yes In Mast,
+● Yes In Boom,
+
+FORESTAY Choose Masthead if the headstay terminates at the top of the mast. Choose Fractional if the headstay terminates anywhere below the top of the mast. ● Masthead,
+● Fractional,
+
+OUTBOARD WEIGHT Total weight of the Outboard motor, without fuel. weight
+CREW WEIGHT METHOD Declared or Default text
+DISP EMPTY The dry weight of the boat with all loose equipment removed. This is undoubtedly the most frequent question by owners since in almost all cased the "Measured Displacement" used for ORR-Ez ratings is greater than the "Brochure Displacement" used for publications and posted on Sailboatdata.com ORR-Ez uses the median of the boats that have been measured for ORR,ORC,IRC, Americap, IMS weight
+IOR CODE ● 0,
+● 1,
+● 2,
+● 3,
+
+NARROW ASYM TACK Where is the Narrow Asymmetric Spinnaker tacked? ● Moveable Pole,
+● Centerline,
+● Articulating Sprit,
+● --pick one--,
+
+TPS The tack point of an asymmetric spinnaker (mounted on the centerline of the boat, to the deck or to a sprit) measured from the front of the mast to the tack point of the sail, perpendicular to the water. length
+AVE PERF SCREEN Average perf screen is a metric that is used by some OA's for establishing fleet splits that are based on the 'Sportiness' of a boat. Mathematically it is Average Sail Area Displacement Ratio / Displacement Length Ratio * 100 to make it readable. number
+DECLARED CREW WEIGHT Crew Weight as declared by the applicant or in accordance with OD class rules. weight
+DEFAULT CREW WEIGHT Final Default Crew Weight is calculated by the VPP and will not precisely match the Estimated Crew Weight shown on the application. text
+ESTIMATED CREW WEIGHT Estimated Crew Weight is based on Diplacement and LWL values.
+The final value will be calculated once the ORR-ez VPP is run. weight
+BOOM WT (BWT) weight
+KEEL MATERIAL The primary keel material(s). ● Lead,
+● Steel/Lead,
+● Iron,
+● Other,
+
+MEASURER text
+PROP TYPE The type (style) of propeller the boat uses; or to indicate the use of an Outboard motor. text
+PROP TYPE The type (style) of propeller the boat uses; or to indicate the use of an Outboard motor. ● Fixed,
+● Folding,
+● Feathering,
+● Outboard,
+● None,
+
+SPRIT ANGLE MAX degree
+SPRIT PIVOT length
+TPSN The tack point of a narrow asymmetric spinnaker (mounted on the centerline of the boat, to the deck or to a sprit) measured from the front of the mast to the tack point of the sail, perpendicular to the water. length
+BAL length
+ISPN The height of highest narrow spinnaker termination pointÂ above the sheer line. length
+PROP INSTALL The type (style) and placement of mounting for the propeller. ● Exposed,
+● In Aperture,
+● Strut Drive,
+● Other,
+● Exposed Other,
+● Exposed Twin,
+● Housed Shaft,
+● Pre 1987,
+● Old Strut,
+● Exp No Strut,
+● No Prop,
+
+WATER BALLAST weight
+DRAFT The maximun depth of the boat (keel) below the waterline. length
+MDT1Y length
+PROP BLADES The number of blades the propeller uses. ● 2,
+● 3,
+● 4,
+
+SPS length
+SFJ length
+MDL1Y length
+HIKING STRAPS? Boat has hiking straps? text
+MAST SIZE Some boats (models) are supplied with different hight masts. Choose standard unless yours is known to be taller or shorter than standard. ● Standard,
+● Tall,
+● Short,
+
+MDT1 length
+TRAPEZE? Boat has trapeze(s)? text
+KEEL TYPE
+SPINNAKER The type of spinnaker(s) this boat flies. Include all types. ● None,
+● Asym only on centerline,
+● Asymmetrical tacked centerline on bow, sprit or prod,
+● Asym only on moveable pole,
+● Asymmetrical only flown with spinnaker pole,
+● Symm only on moveable pole,
+● Symmetrical flown with spinnaker pole,
+● Symm & Asym on moveable pole,
+● Both Symmetrical & Asymmetrical flown with spin pole,
+● Symm on pole & Asym on centerline,
+● LRH only, no Spinnaker,
+
+CODE ZERO Answer Yes if you carry a spinnaker with a midgirth-to-foot measurement ratio of greater than 75% but less than 85%. ● No,
+● Yes,
+
+CP WIDTH length
+LARGE ROACH HEADSAIL Answer Yes if you carry a headsail with a midgirth-to-foot measurement ratio of greater than 50% but less than 75%. text
+GENOA/JIB LEECH No Roach: No width measurements (LP only);
+Has Roach: Has width measurements (roach may be convex or concave). ● No Roach - Leech is straight,
+● Has Roach or Hollow,
+
+LARGE ROACH HEADSAIL Answer Yes if you carry a headsail with a midgirth-to-foot measurement ratio of greater than 50% but less than 75%. ● No,
+● Yes,
+
+MDL1 length
+MDL2Y length
+MDT2Y length
+MIZZEN STAYSAIL text
+NARROW ASYM 75-85% Answer Yes if you carry a headsail with a midgirth-to-foot measurement ratio of greater than 75% but less than 85%. ● No,
+● Yes,
+
+FSTAY ADJ
+MDT2 length
+TLY length
+HULL CONST text
+INNER FST ADJ
+MDL2 length
+MAST CONST text
+WHISKER POLE
+OFFSET FILE text
+OUTRIGGER
+TL length
+MAST WT MWT weight
+MAST CG MCG length
+BAS length
+BD length
+
+calc
+Calculated
+FF length
+SFFP length
+FA length
+SAFP length
+DISP SAILING The calculated displacement of the boat in sailing configuration, including equipment and crew. weight
+BASE CREW WGT. The caluclated weight of the crew in used in the calculations of ratings. It is calculated with a formula with inputs of Length, Displacement, Stability and Beam. weight
+AREA area
+AREA The total area (square feet/meters) of the largest SymmetricalÂ Spinnaker. area
+LCB length
+AREA STAYSAIL area
+VCGM length
+AREA The total area (square feet/meters) of the largest Mainsail. area
+AREA The total area (square feet/meters) of the Mizzen. area
+ECE length
+AREA SYMM area
+WETTED AREA area
+DRAFT The maximun depth of the boat (keel) below the waterline. length
+LCB length
+VCGD length
+RATED LENGTH The Rated Length of a boat is the effective sailing length used to predict boat speeds and ratings. This is calculated in the sailing conditions which includes crew, gear and sails. It includes the effects of bow and stern overhangs. length
+VCGM length
+LSM1 length
+AREA MIZZEN The total area (square feet/meters) of the Mizzen. area
+WETTED AREA area
+AREA The total area (square feet/meters) of the largest Asymmetrical Spinnaker. area
+LSM3 length
+AREA MAIN The total area (square feet/meters) of the largest Mainsail. area
+AREA This is the Sail area. area
+LSM0 length
+LSM4 length
+AREA ASYM This is the rated Sail area after any rule based limitations. area
+RATED AREA This is the rated Sail area after any rule based limitations. area
+AREA The total area (square feet/meters) of the largest Headsail (Jib or Genoa). area
+AREA The total area (square feet/meters) of the largest Large Roach Headsail. area
+RM2 force
+RMC force
+RM20 force
+SINK/FLOAT weightpersinkage
+AREA JIB area
+AREA LRH The total area (square feet/meters) of the largest Large Roach Headsail. area
+MTCT momentpertrim
+RM40 force
+RM60 force
+RM90 force
+LPS degree
+
+incl
+Incline Data
+FFW length
+FUEL WGT weight
+INVENTORY WGT weight
+PD1 length_small
+PD1W length_small
+W1 weight
+W1W weight
+WD length
+WDW length
+W TRIM FLAG number
+FAW length
+FUEL LCG length
+GSA area_small
+GSAW area_small
+PD2 length_small
+PD2W This field exists in Back Office ut is not supported by either the JSON or RMS. text
+VCGD length
+W2 weight
+W2W This field exists in Back Office ut is not supported by either the JSON or RMS. text
+WB LIST ANGLE This field exists in Back Office ut is not supported by either the JSON or RMS. text
+LCG length
+CANT AXIS ANGLE degree
+FFM length
+FUEL VCG length
+PD3 length_small
+PD3W This field exists in Back Office ut is not supported by either the JSON or RMS. text
+RM RM is the righting moment per degree in standard water in measurement trim with the VCG effect of
+inclining weights removed. force
+RSA area_small
+RSAW area_small
+W3 weight
+W3W This field exists in Back Office ut is not supported by either the JSON or RMS. text
+WB TCG volume
+WB VCG volume
+WB VOL volume
+W TRIM LCG length
+CANT AXIS Z length
+FAM length
+FGO Drepacted Freeboard location data used by some older OFFSET files. length
+PD4 length_small
+PD4W This field exists in Back Office ut is not supported by either the JSON or RMS. text
+PLM length_small
+PLW length_small
+W4 weight
+W4W This field exists in Back Office ut is not supported by either the JSON or RMS. text
+AUG CREW ARM length
+CREW LOCATION ● ,
+● Standard,
+● Deck Edge Except 1,
+● Deck Edge Except 1 on Centerline,
+● Deck Edge Except 11 on Centerline, others on Deck Edge,
+● Deck Edge All,
+● All on Deck Edge,
+● Trapeze All Except 1,
+● Hiking Straps All,
+● All with Straps,
+● 1 on Deck Edge, Others on Trapeze,
+● Trapeze All,
+
+LBG Drepacted Freeboard location data used by some older OFFSET files. length
+SG The specific gravity of the water shall be measured at this time and
+recorded as SG. The water shall be sampled from a level 0.3m (one foot) below the surface. number
+VCG OVERRIDE length
+LIFE RAFT WT weight
+EMER. STEER WT weight
+CANTING ANGLE degree
+LIST ANGLE degree
+TRIM WATER BALL volume
+
+jibs
+Jib Data
+GENOA/JIB USED text
+JIB LOCKED text
+SAIL MFR. DATE date
+DESC This field is for informational purposes only. You can use it to clarify which sail you are asking the sail maker to provide measurements for. NOTE for ORR-ez only, the information of your largest Headsail (genoa/jib) should be supplied. text
+GENOA/JIB OBOSLETE text
+LP SOURCE length
+LPG % The width (LP) of the headsail expressed as a percentage of the J measurement. percentage
+JLP The shortest distance from the clew of the Jib to the luff. length
+JLU The length of the luff shall normally be the distance between the lowest part of the sail of the luff at the tack and the highest point of the sail on the luff at the head. length
+JH The width of the Jib head or headboard. length
+JMGT The shortest distance from the seven-eighths-leech point of the Jib to the luff. length
+JMGU The shortest distance from the three-quarter-leech point of the Jib to the luff. length
+JMGM The shortest distance from the half-leech point of the Jib to the luff. length
+JMGL The shortest distance from the quarter-leech point of the Jib to the luff. length
+JLE length
+AWAMIN degree
+AWAMAX degree
+AWSMIN
+AWSMAX
+
+main
+Mainsail Data
+DESC This field is for informational purposes only. You can use it to clarify which sail you are asking the sail maker to provide measurements for. NOTE for ORR-ez only, the information of your largest Mainsail should be supplied. text
+MAIN USED text
+MAIN LOCKED text
+SAIL MFR. DATE date
+MAIN OBOSLETE text
+HB The width of the Mainsail Headboard. length
+MGT The shortest distance from the seven-eighths-leech point of the Mainsail to the luff. length
+MGU The shortest distance from the three-quarter-leech point of the Mainsail to the luff.
+length
+MGM The shortest distance from the half-leech point of the Mainsail to the luff. length
+MGL The shortest distance from the quarter-leech point of the Mainsail to the luff. length
+MAIN WT weight
+
+asym
+Asym Data
+AYMM USED text
+ASYM LOCKED text
+SAIL MFR. DATE date
+DESC This field is for informational purposes only. You can use it to clarify which sail you are asking the sail maker to provide measurements for. NOTE for ORR-ez only, the information of your largest Asymmetrical Spinnaker should be supplied. text
+SYMM OBOSLETE text
+ASLU The Asymmetrical spinnaker luff length. length
+ASLE The Asymmetrical Spinnaker leech length. length
+AMG The measurement between the midpoints of the Asymmetrical Spinnaker luff and leech. length
+ASF The Asymmetrical Spinnaker foot length. length
+AWAMIN degree
+AWAMAX degree
+AWSMIN
+AWSMAX
+
+symm
+Spinnaker Data
+SYMM USED text
+SYM LOCKED text
+SAIL MFR. DATE date
+DESC This field is for informational purposes only. You can use it to clarify which sail you are asking the sail maker to provide measurements for. NOTE for ORR-ez only, the information of your largest Symmetrical Spinnaker should be supplied. text
+SYMM OBOSLETE text
+SL The longestÂ length of a Symmetric Spinnaker luff and leech measured along the edges of the sail from head to foot. length
+SMW The Symmetrical Spinnaker measurement between the midpoints of the luff and leech. length
+SF The Symmetrical Spinnaker distance between the tack and clew, measured by the shortest path. length
+AWAMIN degree
+AWAMAX degree
+AWSMIN
+AWSMAX
+
+narr
+
+NARR LOCKED text
+DESC This field is for informational purposes only. You can use it to clarify which sail you are asking the sail maker to provide measurements for. NOTE for ORR-ez only, the information of your largest Asymmetrical Spinnaker should be supplied. text
+NARR OBOSLETE text
+SLU The Asymmetrical spinnaker luff length. length
+SLE The Asymmetrical Spinnaker leech length. length
+SHW The measurement between the midpoints of the Asymmetrical Spinnaker luff and leech. length
+SFL The Asymmetrical Spinnaker foot length. length
+
+mizz
+Mizzen Data
+MIZZ LOCKED text
+MIZZ OBSOLETE text
+DESC This field is for informational purposes only. You can use it to clarify which sail you are asking the sail maker to provide measurements for. NOTE for ORR-ez only, the information of your largest Mizzen should be supplied. text
+HBY The width of the Mizzen headboard. length
+MGTY The shortest distance from the seven-eighths-leech point of the Mizzen to the luff. length
+MGUY The shortest distance from the three-quarter-leech point of the Mizzen to the luff. length
+MGMY The shortest distance from the half-leech point of the Mizzen to the luff. length
+MGLY The shortest distance from the quarter-leech point of the Mizzen to the luff. length
+
+lrhs
+Lg Roach Headsail Data
+ACTIVE length
+LRH LOCKED text
+SAIL MFR. DATE date
+DESC This field is for informational purposes only. You can use it to clarify which sail you are asking the sail maker to provide measurements for. NOTE for ORR-ez only, the information of your largest Large Roach Headsail should be supplied. text
+LRH OBOSLETE text
+LRHLP The shortest distance from the clew of the Large Roach HeadsailÂ to the luff. length
+LRHLU The length of the luff shall normally be the distance between the lowest part of the sail of the luff at the tack and the highest point of the sail on the luff at the head. length
+LRHHB The width of the Large Roach Headsail head or headboard. length
+LRHTW The shortest distance from the seven-eighths-leech point of the Large Roach Headsail to the luff. length
+LRHUW The shortest distance from the three-quarter-leech point of the Large Roach Headsail to the luff. length
+LRHMW The shortest distance from the half-leech point of the Large Roach Headsail to the luff. length
+LRHQW The shortest distance from the quarter-leech point of the Large Roach HeadsailÂ to the luff. length
+LRHSHW The measurement between the midpoints of the Large Roach Headsail luff and leech. length
+LRHF The length of the foot of the Large Roach Headsail. length
+LRHLE The length of the leechÂ of the Large Roach Headsail. length
+
+stay
+Mizzen Staysail
+ACTIVE length
+DESC: text
+YSD length
+YSMG length
+YSF length
+Rating Types
+Rating Type Definition
+Closed Course
+WL 50/50
+WL 60/40
+Marion to Bermuda
+Newport to Bermuda
+GPH General Purpose Handicap
+Ocean Non Spinnaker
+Offshore Offwind
+Wind Types
+Wind Type Definition
+6kt
+8kt
+10kt
+12kt
+16kt
+20kt
+24kt
+Light
+Medium
+Heavy
+Back Contact ORA Group Rep CERT COMPARE
+Archived: July 02, 2026 13:19:33 Use this dialog to manage your boats sail inventory and select which sail you want to be rated with. Usually this is the largest sail in your inventory.
+If a sail has been used for a previous certificate you cannot edit it. You can use the ADD NEW SAIL button to create an editable sail. ADD NEW SAIL HIDE OBSOLETE SHOW OBSOLETE Asym USED:                                     Sail Mfr. Date: Desc: SLU: ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft 0.00 ft ft SLE: ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft 0.00 ft ft AMG: ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft 0.00 ft ft SFL: ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft ft 0.00 ft 0.00 ft ft Area: 0.0 ft² 115.9 ft² 0.0 ft² 143.2 ft² 0.0 ft² 137.2 ft² 0.0 ft² 139.3 ft² 0.0 ft² 134.7 ft² 133.9 ft² 0.0 ft² Sail Maker Id: 0 0 0 0 0 0 0 0 0 AWAMin: ° 115.9 ° ° 143.2 ° ° 137.2 ° ° 139.3 ° ° 134.7 ° 133.9 ° ° AWAMax: ° 115.9 ° ° 143.2 ° ° 137.2 ° ° 139.3 ° ° 134.7 ° 133.9 ° ° AWSMin: 115.9 143.2 137.2 139.3 134.7 133.9 AWSMax: 115.9 143.2 137.2 139.3 134.7 133.9 Use this dialog to manage your boats sail inventory and select which sail you want to be rated with. Usually this is the largest sail in your inventory.
+If a sail has been used for a previous certificate you cannot edit it. You can use the ADD NEW SAIL button to create an editable sail. ADD NEW SAIL HIDE OBSOLETE SHOW OBSOLETE Genoa/Jib USED:                Sail Mfr. Date: Desc: HLP: ft 0.00 ft 0.00 ft 0.00 ft ft LPG %: % 155.1 % 104.4 % 103.6 % % HLU: ft 0.00 ft 0.00 ft 0.00 ft ft HLE: ft 0.000 ft 0.000 ft 0.000 ft ft HHB: ft 0.000 ft 0.000 ft 0.000 ft ft HUW: ft 0.000 ft 0.000 ft 0.000 ft ft HTW: ft 0.000 ft 0.000 ft 0.000 ft ft HHW: ft 0.000 ft 0.000 ft 0.000 ft ft HQW: ft 0.000 ft 0.000 ft 0.000 ft ft Area: 0.0 ft² 59.4 ft² 38.5 ft² 36.3 ft² 0.0 ft² Use this dialog to manage your boats sail inventory and select which sail you want to be rated with. Usually this is the largest sail in your inventory.
+If a sail has been used for a previous certificate you cannot edit it. You can use the ADD NEW SAIL button to create an editable sail. ADD NEW SAIL HIDE OBSOLETE SHOW OBSOLETE Narr Asym USED:          Sail Mfr. Date: 11/30/-0001 Desc: C5 SLU: ft 0.00 ft ft SLE: ft 0.00 ft ft SHW: ft 0.00 ft ft SFL: ft 0.00 ft ft Area: 0.0 ft² 82.8 ft² 0.0 ft² VPP Area Narr: 0.00 ft² 96.06 ft² 0.00 ft² Use this dialog to manage your boats sail inventory and select which sail you want to be rated with. Usually this is the largest sail in your inventory.
+If a sail has been used for a previous certificate you cannot edit it. You can use the ADD NEW SAIL button to create an editable sail. ADD NEW SAIL HIDE OBSOLETE SHOW OBSOLETE Main USED:                   Sail Mfr. Date: Desc: MHB: 0.00 ft 0.00 ft 0.00 ft 0.00 ft 0.00 ft ft MUW: 0.00 ft 0.00 ft 0.00 ft 0.00 ft 0.00 ft ft MTW: 0.00 ft 0.00 ft 0.00 ft 0.00 ft 0.00 ft ft MHW: 0.00 ft 0.00 ft 0.00 ft 0.00 ft 0.00 ft ft MQW: 0.00 ft 0.00 ft 0.00 ft 0.00 ft 0.00 ft ft MSW: 0.00 lbs 0.00 lbs 0.00 lbs 0.00 lbs 0.00 lbs lbs Area: 37.9 ft² 37.9 ft² 47.0 ft² 45.6 ft² 45.1 ft² 0.0 ft² Enter the Length:
+Feet(dec): Feet: Inches: Meters:
+Units:
+Feet - Decimal
+Feet - Inch
+Meters
+Enter the Length:
+Feet(dec):
+or
+Feet: Inches:
+or
+Meters:
+Enter the Weight:
+Pounds(lb):
+or
+Kilograms(kg):
+
+Are you sure? This action can not be undone.
+
+This certificate has not be marked as Paid. Are you sure you want to move it in the Rating Process?.
+
+Data copied to Clipboard
+Units:
+English
+Metric
+Compare Cert Data Setup: When using the Cert Compare tool you can adjust the threshold for the Font Color that shows Minor and Major Value changes.
+No Data to Compare to Data Unchanged below % Minor Value Changed Limit above: % Major Value Changed Limit above: % You have selected "Save For Later". Your info has been saved and we have emailed you a link that will allow you to access this form and continue the certificate process. You have submitted changes to your certification please accept the conditions below. This form can be used to view and manage your sails.
+The sail shown with a check mark is your the sail for this certificate. This form can be used to send your sailmaker a link to an online form in which they will be able to supply the measurements of your sail. Please select which sails you want the to be measured? Sail Maker Contact Information:
+Email Address:
+Primary Phone:
+First Name:
+Last Name:
+
+
+Or URL:
+
+
+
+
+Sail Type:
+
+
+
+Releasing this Trial Certificate will convert it to one of two "live" cert types.
+
+Please choose which one it should be (or Cancel). Convert to Concurrent Cert Convert to Mid-Season Revision Please enter your reason for rejecting this certificate:
+
+Note: This certificate is not yet paid for. It will not appear on the valid list of certificates until payment has been completed.
+© Copyright: 2026 Regatta Management Solutions Email Address:
+Password:
+OR
+
+
+**The google email used MUST match your registered email in RMS
+
+
+
+Cookie Consent
+
+
+
+This website uses cookies or similar technologies, to enhance your browsing experience and provide personalized recommendations. By continuing to use our website, you agree to our Privacy Policy
+
+Accept
+
+
+

@@ -1,0 +1,185 @@
+{
+ "generated_for_latest_fix": 1783573235,
+ "fleet": {
+  "k": 0.0,
+  "n": 146,
+  "hs_min": 1.7,
+  "hs_max": 2.3,
+  "mean_ratio": 0.817,
+  "feat_p90": 0.0012
+ },
+ "by_class": {
+  "1D 35": {
+   "k": 0.0,
+   "n": 2,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Advanced 80": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Andrews 70": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Antrim 27 Carbon": {
+   "k": 0.0,
+   "n": 15,
+   "hs_min": 2.0,
+   "hs_max": 2.2,
+   "mean_ratio": 0.798,
+   "feat_p90": 0.0042
+  },
+  "Beneteau First 36": {
+   "k": 0.0,
+   "n": 10,
+   "hs_min": 1.9,
+   "hs_max": 2.1,
+   "mean_ratio": 0.821,
+   "feat_p90": 0.0004
+  },
+  "Beneteau First 375": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "C&C 99": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "CUSTOM LEE 68": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Cal 39-2": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Cal 40": {
+   "k": 0.0,
+   "n": 1,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Club Swan 50": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "DK 46": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Donovan 30": {
+   "k": 0.0,
+   "n": 13,
+   "hs_min": 2.0,
+   "hs_max": 2.2,
+   "mean_ratio": 0.788,
+   "feat_p90": 0.0007
+  },
+  "Express 37": {
+   "k": 0.0,
+   "n": 8,
+   "hs_min": 2.1,
+   "hs_max": 2.3,
+   "mean_ratio": 0.846,
+   "feat_p90": 0.0002
+  },
+  "Farr X2": {
+   "k": 0.0,
+   "n": 17,
+   "hs_min": 1.9,
+   "hs_max": 2.3,
+   "mean_ratio": 0.788,
+   "feat_p90": 0.0012
+  },
+  "Hobie 33": {
+   "k": 0.0,
+   "n": 28,
+   "hs_min": 2.0,
+   "hs_max": 2.2,
+   "mean_ratio": 0.812,
+   "feat_p90": 0.0014
+  },
+  "J/92": {
+   "k": 0.0,
+   "n": 6,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "J/99": {
+   "k": 0.0,
+   "n": 6,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "JNU Sun Fast 3300": {
+   "k": 0.0,
+   "n": 18,
+   "hs_min": 2.0,
+   "hs_max": 2.2,
+   "mean_ratio": 0.844,
+   "feat_p90": 0.0009
+  },
+  "R/P 52": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "SNC50 III": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Santa Cruz 40": {
+   "k": 0.0,
+   "n": 7,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Santa Cruz 50": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Schumacher 39": {
+   "k": 0.0,
+   "n": 14,
+   "hs_min": 2.0,
+   "hs_max": 2.2,
+   "mean_ratio": 0.814,
+   "feat_p90": 0.001
+  },
+  "Spencer 64": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Swan 42 Nyyc": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Wylie 39": {
+   "k": 0.0,
+   "n": 1,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "Wylie 80": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  },
+  "i52": {
+   "k": 0.0,
+   "n": 0,
+   "reason": "insufficient downwind/sea-state data"
+  }
+ },
+ "n_boats": 37,
+ "n_samples": 2569,
+ "note": "Surf/plane speed gain learned from tracks. k is the fraction of VPP speed added per unit surf-feature; ~0 means seas so far don't lift the fleet's downwind average above the polar."
+}

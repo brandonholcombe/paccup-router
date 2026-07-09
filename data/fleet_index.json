@@ -1,0 +1,345 @@
+{
+  "adrenalin": {
+    "boat": "Adrenalin",
+    "class": "SNC50 III",
+    "dir": "data/fleet/adrenalin",
+    "orr_cert": "US41312",
+    "pacific_cup_tcf_tot_spin": 1.0063,
+    "polar": "data/fleet/adrenalin/polar.pol",
+    "sail": "USA 7008"
+  },
+  "apsaras": {
+    "boat": "Apsaras",
+    "class": "Advanced 80",
+    "dir": "data/fleet/apsaras",
+    "orr_cert": "US43281",
+    "pacific_cup_tcf_tot_spin": 1.1602,
+    "polar": "data/fleet/apsaras/polar.pol",
+    "sail": "HKG2384"
+  },
+  "bazinga": {
+    "approx": true,
+    "approx_class": "Hobie 33",
+    "approx_from": "tc",
+    "boat": "Bazinga",
+    "class": "Hobie 33",
+    "dir": "data/fleet/bazinga",
+    "pacific_cup_tcf_tot_spin": null,
+    "polar": "data/fleet/bazinga/polar.pol",
+    "sail": "7262"
+  },
+  "cazan": {
+    "boat": "Cazan",
+    "class": "DK 46",
+    "dir": "data/fleet/cazan",
+    "orr_cert": "US42161",
+    "pacific_cup_tcf_tot_spin": 1.0083,
+    "polar": "data/fleet/cazan/polar.pol",
+    "sail": "61046"
+  },
+  "chinook": {
+    "boat": "Chinook",
+    "class": "Cal 39-2",
+    "dir": "data/fleet/chinook",
+    "orr_cert": "US43277",
+    "pacific_cup_tcf_tot_spin": 0.806,
+    "polar": "data/fleet/chinook/polar.pol",
+    "sail": "10"
+  },
+  "dorado": {
+    "boat": "Dorado",
+    "class": "Express 37",
+    "dir": "data/fleet/dorado",
+    "orr_cert": "US43254",
+    "pacific_cup_tcf_tot_spin": 0.8481,
+    "polar": "data/fleet/dorado/polar.pol",
+    "sail": "18508"
+  },
+  "duende": {
+    "approx": true,
+    "approx_class": "Cal 40",
+    "approx_from": "shaman",
+    "boat": "Duende",
+    "class": "Cal 40",
+    "dir": "data/fleet/duende",
+    "pacific_cup_tcf_tot_spin": null,
+    "polar": "data/fleet/duende/polar.pol",
+    "sail": "7954"
+  },
+  "flashgirl": {
+    "approx": true,
+    "approx_class": "Wylie 39",
+    "approx_from": "lightspeed",
+    "boat": "Flashgirl",
+    "class": "Wylie 39",
+    "dir": "data/fleet/flashgirl",
+    "pacific_cup_tcf_tot_spin": null,
+    "polar": "data/fleet/flashgirl/polar.pol",
+    "sail": "22632"
+  },
+  "free-bowl-of-soup": {
+    "boat": "Free Bowl of Soup",
+    "class": "Swan 42 Nyyc",
+    "dir": "data/fleet/free-bowl-of-soup",
+    "orr_cert": "US42736",
+    "pacific_cup_tcf_tot_spin": 0.969,
+    "polar": "data/fleet/free-bowl-of-soup/polar.pol",
+    "sail": "4240"
+  },
+  "gem": {
+    "boat": "Gem",
+    "class": "Wylie 80",
+    "dir": "data/fleet/gem",
+    "orr_cert": "US43276",
+    "pacific_cup_tcf_tot_spin": 1.266,
+    "polar": "data/fleet/gem/polar.pol",
+    "sail": "USA 61803"
+  },
+  "green-buffalo": {
+    "approx": true,
+    "approx_class": "Cal 40",
+    "approx_from": "shaman",
+    "boat": "Green Buffalo",
+    "class": "Cal 40",
+    "dir": "data/fleet/green-buffalo",
+    "pacific_cup_tcf_tot_spin": null,
+    "polar": "data/fleet/green-buffalo/polar.pol",
+    "sail": "8538"
+  },
+  "io": {
+    "boat": "io",
+    "class": "Antrim 27 Carbon",
+    "dir": "data/fleet/io",
+    "orr_cert": "US43007-2",
+    "pacific_cup_tcf_tot_spin": 0.9328,
+    "polar": "data/fleet/io/polar.pol",
+    "sail": "38124"
+  },
+  "lightspeed": {
+    "boat": "Lightspeed",
+    "class": "Wylie 39",
+    "dir": "data/fleet/lightspeed",
+    "orr_cert": "US43273",
+    "pacific_cup_tcf_tot_spin": 0.8712,
+    "polar": "data/fleet/lightspeed/polar.pol",
+    "sail": "52839"
+  },
+  "marisa": {
+    "boat": "Marisa",
+    "class": "Santa Cruz 40",
+    "dir": "data/fleet/marisa",
+    "orr_cert": "US17212",
+    "pacific_cup_tcf_tot_spin": 0.9103,
+    "polar": "data/fleet/marisa/polar.pol",
+    "sail": "77899"
+  },
+  "merlin": {
+    "boat": "Merlin",
+    "class": "CUSTOM LEE 68",
+    "dir": "data/fleet/merlin",
+    "orr_cert": "US41336",
+    "pacific_cup_tcf_tot_spin": 1.2065,
+    "polar": "data/fleet/merlin/polar.pol",
+    "sail": "USA 8955"
+  },
+  "oaxaca-cal-maritime": {
+    "boat": "Oaxaca - Cal Maritime",
+    "class": "Santa Cruz 50",
+    "dir": "data/fleet/oaxaca-cal-maritime",
+    "orr_cert": "US40603",
+    "pacific_cup_tcf_tot_spin": 1.009,
+    "polar": "data/fleet/oaxaca-cal-maritime/polar.pol",
+    "sail": "USA 8927"
+  },
+  "penelope": {
+    "boat": "Penelope",
+    "class": "C&C 99",
+    "dir": "data/fleet/penelope",
+    "orr_cert": "US43278",
+    "pacific_cup_tcf_tot_spin": 0.8165,
+    "polar": "data/fleet/penelope/polar.pol",
+    "sail": "79075"
+  },
+  "pimu": {
+    "boat": "Pimu",
+    "class": "Club Swan 50",
+    "dir": "data/fleet/pimu",
+    "orr_cert": "US43222",
+    "pacific_cup_tcf_tot_spin": 1.1484,
+    "polar": "data/fleet/pimu/polar.pol",
+    "sail": "USA5008"
+  },
+  "pyewacket-68": {
+    "boat": "Pyewacket 68",
+    "class": "Andrews 70",
+    "dir": "data/fleet/pyewacket-68",
+    "orr_cert": "US41136",
+    "pacific_cup_tcf_tot_spin": 1.1794,
+    "polar": "data/fleet/pyewacket-68/polar.pol",
+    "sail": "USA 678"
+  },
+  "quiver": {
+    "boat": "Quiver",
+    "class": "Santa Cruz 40",
+    "dir": "data/fleet/quiver",
+    "orr_cert": "US43259",
+    "pacific_cup_tcf_tot_spin": 0.8844,
+    "polar": "data/fleet/quiver/polar.pol",
+    "sail": "18514"
+  },
+  "ragtime": {
+    "boat": "Ragtime",
+    "class": "Spencer 64",
+    "dir": "data/fleet/ragtime",
+    "orr_cert": "US41371-4",
+    "pacific_cup_tcf_tot_spin": 1.1317,
+    "polar": "data/fleet/ragtime/polar.pol",
+    "sail": "USA 7960"
+  },
+  "rahan": {
+    "boat": "Rahan",
+    "class": "Beneteau First 36",
+    "dir": "data/fleet/rahan",
+    "orr_cert": "US43155-1",
+    "pacific_cup_tcf_tot_spin": 0.9392,
+    "polar": "data/fleet/rahan/polar.pol",
+    "sail": "USA - 3637"
+  },
+  "recidivist": {
+    "boat": "Recidivist",
+    "class": "Schumacher 39",
+    "dir": "data/fleet/recidivist",
+    "orr_cert": "US40657",
+    "pacific_cup_tcf_tot_spin": 0.9274,
+    "polar": "data/fleet/recidivist/polar.pol",
+    "sail": "3510"
+  },
+  "shake-and-bake": {
+    "boat": "Shake and Bake",
+    "class": "Farr X2",
+    "dir": "data/fleet/shake-and-bake",
+    "orr_cert": "US43255",
+    "pacific_cup_tcf_tot_spin": 0.9064,
+    "polar": "data/fleet/shake-and-bake/polar.pol",
+    "sail": "USA 38135"
+  },
+  "shaman": {
+    "boat": "Shaman",
+    "class": "Cal 40",
+    "dir": "data/fleet/shaman",
+    "orr_cert": "US41391",
+    "pacific_cup_tcf_tot_spin": 0.7957,
+    "polar": "data/fleet/shaman/polar.pol",
+    "sail": "5166"
+  },
+  "shark-on-bluegrass": {
+    "boat": "Shark On Bluegrass",
+    "class": "J/99",
+    "dir": "data/fleet/shark-on-bluegrass",
+    "orr_cert": "US43252",
+    "pacific_cup_tcf_tot_spin": 0.8418,
+    "polar": "data/fleet/shark-on-bluegrass/polar.pol",
+    "sail": "49"
+  },
+  "stargazer": {
+    "boat": "Stargazer",
+    "class": "Beneteau First 375",
+    "dir": "data/fleet/stargazer",
+    "orr_cert": "US43279",
+    "pacific_cup_tcf_tot_spin": 0.804,
+    "polar": "data/fleet/stargazer/polar.pol",
+    "sail": "34970"
+  },
+  "such-fast": {
+    "boat": "Such Fast",
+    "class": "1D 35",
+    "dir": "data/fleet/such-fast",
+    "orr_cert": "US42991",
+    "pacific_cup_tcf_tot_spin": 0.923,
+    "polar": "data/fleet/such-fast/polar.pol",
+    "sail": "USA 35020"
+  },
+  "sun-dragon": {
+    "boat": "Sun Dragon",
+    "class": "JNU Sun Fast 3300",
+    "dir": "data/fleet/sun-dragon",
+    "orr_cert": "US43110",
+    "pacific_cup_tcf_tot_spin": 0.8714,
+    "polar": "data/fleet/sun-dragon/polar.pol",
+    "sail": "33070"
+  },
+  "tc": {
+    "boat": "TC",
+    "class": "Hobie 33",
+    "dir": "data/fleet/tc",
+    "orr_cert": "US42897",
+    "pacific_cup_tcf_tot_spin": 0.8944,
+    "polar": "data/fleet/tc/polar.pol",
+    "sail": "USA 77855"
+  },
+  "the-kodiak-express": {
+    "boat": "The Kodiak Express",
+    "class": "Express 37",
+    "dir": "data/fleet/the-kodiak-express",
+    "orr_cert": "US40637",
+    "pacific_cup_tcf_tot_spin": 0.846,
+    "polar": "data/fleet/the-kodiak-express/polar.pol",
+    "sail": "40789"
+  },
+  "turbo-camper": {
+    "boat": "Turbo Camper",
+    "class": "Hobie 33",
+    "dir": "data/fleet/turbo-camper",
+    "orr_cert": "US43280",
+    "pacific_cup_tcf_tot_spin": 0.8855,
+    "polar": "data/fleet/turbo-camper/polar.pol",
+    "sail": "USA87574"
+  },
+  "vitesse": {
+    "boat": "Vitesse",
+    "class": "R/P 52",
+    "dir": "data/fleet/vitesse",
+    "orr_cert": "US42081",
+    "pacific_cup_tcf_tot_spin": 1.2348,
+    "polar": "data/fleet/vitesse/polar.pol",
+    "sail": "84248"
+  },
+  "viva": {
+    "approx": true,
+    "approx_class": "Cal 40",
+    "approx_from": "shaman",
+    "boat": "Viva",
+    "class": "Cal 40",
+    "dir": "data/fleet/viva",
+    "pacific_cup_tcf_tot_spin": null,
+    "polar": "data/fleet/viva/polar.pol",
+    "sail": "103"
+  },
+  "wolfpack": {
+    "boat": "Wolfpack",
+    "class": "Donovan 30",
+    "dir": "data/fleet/wolfpack",
+    "orr_cert": "US43233-1",
+    "pacific_cup_tcf_tot_spin": 0.8475,
+    "polar": "data/fleet/wolfpack/polar.pol",
+    "sail": "3001"
+  },
+  "zaff": {
+    "boat": "Zaff",
+    "class": "J/92",
+    "dir": "data/fleet/zaff",
+    "orr_cert": "US43202",
+    "pacific_cup_tcf_tot_spin": 0.8261,
+    "polar": "data/fleet/zaff/polar.pol",
+    "sail": "56272"
+  },
+  "zeus": {
+    "boat": "Zeus",
+    "class": "i52",
+    "dir": "data/fleet/zeus",
+    "orr_cert": "US43006-2",
+    "pacific_cup_tcf_tot_spin": 1.2975,
+    "polar": "data/fleet/zeus/polar.pol",
+    "sail": "AUS33"
+  }
+}

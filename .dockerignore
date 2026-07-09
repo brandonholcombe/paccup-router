@@ -1,0 +1,18 @@
+# build context trim — keep app code, fleet polars, index, calibration, db seed;
+# drop the big regenerable caches (the warmer rebuilds them on the PVC).
+.git
+.venv
+**/node_modules
+**/__pycache__
+*.pyc
+.env
+_cleanup
+tmp
+frontend/dist
+data/cache
+data/wx_cache
+data/yb_cache
+data/yb_archive
+data/routes
+data/positions.db-shm
+data/positions.db-wal
