@@ -6,6 +6,7 @@ import { PathStyleExtension } from '@deck.gl/extensions';
 const RACE = 'paccup2026';
 const API = (p) => fetch(`/api/races/${RACE}${p}`).then((r) => r.json());
 const MAX_SEL = 5;   // compare up to this many boats at once
+const DEFAULT_BOAT = 'Turbo Camper';   // auto-selected on first load
 
 const C = {
   ocean: [11, 40, 54], land: [32, 49, 58], landEdge: [150, 190, 200, 70],
@@ -599,8 +600,13 @@ async function loadStandings() {
     state.selectedIds = kept;
   }
   fillStandings();
-  if (!state.selectedIds.length) {
-    const first = state.standings.find(r => r.has_polar) || state.standings[0];
+  if (!state.selectedIds.length && !new URLSearchParams(location.search).get('boat')) {
+    // first load defaults to Turbo Camper (if it's in the current filter); later
+    // loads (division changes) just fall back to the top ranked boat with a polar.
+    const pref = !state.autoSelected
+      && state.standings.find(r => r.boat === DEFAULT_BOAT && r.has_polar);
+    const first = pref || state.standings.find(r => r.has_polar) || state.standings[0];
+    state.autoSelected = true;
     if (first) toggleBoat(first.boat_id);
   } else {
     fmtMetrics(); updateHUD(); invalidate();
