@@ -128,6 +128,26 @@ def warm_rolling_fleet(physics=("wind", "full")) -> int:
     return warmed
 
 
+def warm_overlays() -> int:
+    """Keep the map overlays (wind/temp/pressure + ocean current) hot so toggling
+    one never waits on a 7-9s fetch. These are cheap (one field fetch + slice each)
+    and do NOT use the heavy semaphore, so this runs on its own fast cadence and is
+    never starved by the multi-hour rolling grind. Cached for api.CACHE_TTL (1h),
+    so warming more often than that keeps them permanently warm."""
+    warmed = 0
+    try:  # GFS wind/temp/pressure overlay (era5 is a routing model, not an overlay)
+        api.warm(api.key_weather(RACE, "gfs"), api.compute_weather(RACE, "gfs"))
+        warmed += 1
+    except Exception as e:
+        print(f"[warm] weather gfs: {e}")
+    try:  # ocean current overlay
+        api.warm(f"current_{RACE}", api.compute_current(RACE))
+        warmed += 1
+    except Exception as e:
+        print(f"[warm] current: {e}")
+    return warmed
+
+
 def warm_fleet_pass(rolling: bool = True) -> dict:
     """One full keep-warm pass: ingest + recompute standings data for every boat,
     then (optionally) warm the rolling optimal for the whole fleet."""

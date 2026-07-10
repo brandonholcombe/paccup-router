@@ -44,8 +44,10 @@ spec:
               value: "1"
             - name: PACCUP_POLL_INTERVAL
               value: "900"
-            - name: PACCUP_HEAVY_CONCURRENCY
-              value: "1"
+            - name: PACCUP_HEAVY_CONCURRENCY   # 2 heavy routes at once: one for the
+              value: "2"                        # warmer, one free for on-demand requests
+            - name: PACCUP_OVERLAY_INTERVAL     # keep map overlays hot (< CACHE_TTL 1h)
+              value: "1200"
           volumeMounts:
             - name: data
               mountPath: /app/data
@@ -64,11 +66,11 @@ spec:
             failureThreshold: 6
           resources:
             requests:
-              cpu: "500m"
-              memory: "768Mi"
+              cpu: "1"                # guaranteed core floor (was 500m -> CFS-throttled
+              memory: "1Gi"           # under node contention, ~9min/route)
             limits:
-              cpu: "2"
-              memory: "2Gi"
+              cpu: "3"                # burst headroom for 2 concurrent heavy routes
+              memory: "3Gi"           # 2 in-flight isochrone fields fit comfortably
       volumes:
         - name: data
           persistentVolumeClaim:

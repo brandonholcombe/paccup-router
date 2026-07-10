@@ -79,16 +79,16 @@ footer{margin-top:auto;color:var(--muted);font-size:11.5px;line-height:1.6;borde
 #clock{font-size:13px;color:var(--ink);white-space:nowrap;min-width:132px;text-align:right}
 #timeline select{width:auto;padding:6px 8px;font-size:12px}
 #divsel{margin-bottom:8px;font-size:13px}
-#hud{position:fixed;top:20px;right:20px;z-index:9;width:230px;background:var(--panel);
-  backdrop-filter:blur(10px);border:1px solid var(--hair);border-radius:13px;padding:14px 16px}
-.hud-boat{font-weight:700;font-size:16px;letter-spacing:-.01em}
-.hud-sub{color:var(--muted);font-size:11.5px;margin-top:2px}
-.hud-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px}
-.hud-grid > div{display:flex;flex-direction:column;gap:2px}
+#hud{position:fixed;top:16px;right:16px;z-index:9;width:190px;background:var(--panel);
+  backdrop-filter:blur(10px);border:1px solid var(--hair);border-radius:12px;padding:10px 12px}
+.hud-boat{font-weight:700;font-size:14px;letter-spacing:-.01em}
+.hud-sub{color:var(--muted);font-size:11px;margin-top:1px}
+.hud-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:9px}
+.hud-grid > div{display:flex;flex-direction:column;gap:1px}
 .hud-grid .wide{grid-column:1 / -1}
-.hud-grid b{font:700 18px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
-.hud-grid .wide b{font-size:15px}
-.hud-grid small{font-size:10.5px;color:var(--muted);letter-spacing:.03em}
+.hud-grid b{font:700 15px/1 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.hud-grid .wide b{font-size:12.5px}
+.hud-grid small{font-size:9.5px;color:var(--muted);letter-spacing:.02em}
 #tooltip{position:fixed;z-index:20;pointer-events:none;opacity:0;transition:opacity .1s;max-width:250px;
   background:#0c2531;border:1px solid var(--hair-2);border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.5}
 #tooltip .tt-crit{color:var(--mid);font-weight:600;margin-bottom:3px}
@@ -106,10 +106,10 @@ footer{margin-top:auto;color:var(--muted);font-size:11.5px;line-height:1.6;borde
   /* left panel -> bottom sheet */
   #panel{
     top:auto; bottom:0; left:0; right:0; width:100%; max-width:100%;
-    max-height:84vh; border-right:none; border-top:1px solid var(--hair-2);
-    border-radius:18px 18px 0 0; padding:0 16px 20px; gap:20px;
+    max-height:92vh; border-right:none; border-top:1px solid var(--hair-2);
+    border-radius:18px 18px 0 0; padding:0 16px 22px; gap:20px;
     box-shadow:0 -10px 34px rgba(0,0,0,.45);
-    transform:translateY(calc(100% - 60px));
+    transform:translateY(calc(100% - 84px));
     transition:transform .32s cubic-bezier(.4,0,.2,1);
     overscroll-behavior:contain;
   }
@@ -119,14 +119,14 @@ footer{margin-top:auto;color:var(--muted);font-size:11.5px;line-height:1.6;borde
   /* drag/tap handle (the visible 60px peek) */
   #sheet-handle{
     display:flex; align-items:center; gap:8px; position:sticky; top:0; z-index:3;
-    height:60px; padding-top:14px; background:var(--panel);
+    height:84px; padding-top:18px; background:var(--panel);
     cursor:pointer; -webkit-tap-highlight-color:transparent;
   }
   #sheet-handle .grip{
-    position:absolute; top:8px; left:50%; transform:translateX(-50%);
-    width:40px; height:4px; border-radius:2px; background:var(--hair-2);
+    position:absolute; top:10px; left:50%; transform:translateX(-50%);
+    width:48px; height:5px; border-radius:3px; background:var(--hair-2);
   }
-  #sheet-handle .sh-label{font-size:14px; font-weight:700; color:var(--ink)}
+  #sheet-handle .sh-label{font-size:16px; font-weight:700; color:var(--ink)}
   #sheet-handle .sh-hint{margin-left:auto; font-size:12px; color:var(--muted)}
   #panel.open #sheet-handle .sh-hint::after{content:"close"}
   #panel:not(.open) #sheet-handle .sh-hint::after{content:"tap"}
@@ -137,20 +137,20 @@ footer{margin-top:auto;color:var(--muted);font-size:11.5px;line-height:1.6;borde
   .metrics{grid-template-columns:1fr 1fr}
 
   /* timeline sits just above the collapsed sheet peek, full width */
-  #timeline{left:10px; right:10px; bottom:70px; padding:9px 12px; gap:10px}
+  #timeline{left:10px; right:10px; bottom:94px; padding:9px 12px; gap:10px}
   #clock{min-width:0; font-size:11px; flex:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   #scrub{min-width:60px}
   #timeline #speed{display:none}          /* playback speed is niche on a phone */
   #timeline button{width:38px; height:38px}
 
   /* nav HUD -> compact top bar (2×2 + wide row fits 390px cleanly) */
-  #hud{top:8px; left:10px; right:10px; width:auto; padding:11px 14px; border-radius:12px}
-  .hud-boat{font-size:15px}
-  .hud-grid{grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:9px}
+  #hud{top:8px; left:10px; right:10px; width:auto; padding:9px 12px; border-radius:11px}
+  .hud-boat{font-size:13.5px}
+  .hud-grid{grid-template-columns:1fr 1fr; gap:6px 12px; margin-top:7px}
   .hud-grid > div{min-width:0}
   .hud-grid .wide{grid-column:1/-1}
-  .hud-grid b{font-size:16px; white-space:nowrap}
-  .hud-grid .wide b{font-size:13px} .hud-grid small{font-size:10px; white-space:nowrap}
+  .hud-grid b{font-size:14px; white-space:nowrap}
+  .hud-grid .wide b{font-size:12px} .hud-grid small{font-size:9.5px; white-space:nowrap}
 
   /* when the sheet is expanded, hide the map-view chrome underneath it.
      !important beats the inline display:flex the status poller sets. */
@@ -159,7 +159,7 @@ footer{margin-top:auto;color:var(--muted);font-size:11.5px;line-height:1.6;borde
   body:has(#panel.open) #compute-status{display:none!important}
 
   /* compute status floats above the timeline */
-  #compute-status{top:auto; bottom:132px; left:10px; right:10px; transform:none; align-items:stretch}
+  #compute-status{top:auto; bottom:156px; left:10px; right:10px; transform:none; align-items:stretch}
   #compute-status .cs-row{font-size:11.5px; padding:6px 10px}
   #compute-status .cs-bar{width:44px}
 
