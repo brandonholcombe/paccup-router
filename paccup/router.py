@@ -55,17 +55,31 @@ class CurrentWaveIsoRouter(LinearBestIsoRouter):
     """
 
     def _speed_factor(self, stw, hs, period, twa, heading_deg, wave_from, surf_k):
-        if hs <= 0:
+        if not (hs > 0):                                  # no waves (or NaN) -> no effect
             return 1.0
         head = max(0.0, math.cos(abs(twa)))               # +1 head seas, 0 downwind
         penalty = WAVE_HEAD_K * hs * head                 # slamming, only upwind
-        boost = min(SURF_CAP, surf_k * surf_feature(stw, hs, period, heading_deg, wave_from))
-        return max(WAVE_FLOOR, 1.0 - penalty + boost)
+        boost = 0.0
+        # only evaluate the surf term when it's actually enabled and we have a wave
+        # direction — otherwise 0 * NaN (null wave-dir cell) would poison the factor.
+        if surf_k > 0 and wave_from is not None:
+            sf = surf_feature(stw, hs, period, heading_deg, wave_from)
+            if math.isfinite(sf):
+                boost = min(SURF_CAP, surf_k * sf)
+        f = 1.0 - penalty + boost
+        return max(WAVE_FLOOR, f) if math.isfinite(f) else 1.0
 
     def calculate_isochrones(self, t, dt_, isocrone, nextwp):
         surf_k = getattr(self.grib, "_surf_k", 0.0)
 
         def point_f(p, tws, twa, dt_hours, brg):
+            # Any non-finite input — a NaN wind/bearing cell, or a position leaked
+            # from a prior no-data step — would crash the lat/lon offset math inside
+            # routage_point_distance. Bail to no-progress so the router just doesn't
+            # extend this heading; guarding here keeps a NaN from ever entering the
+            # isochrone frontier (so `p` itself stays finite on later steps).
+            if not all(math.isfinite(x) for x in (p[0], p[1], brg, tws, twa, dt_hours)):
+                return ((p[0], p[1]), 0.0)
             # 1. boat speed through water from the polar (knots)
             stw = self.polar.get_speed(tws, math.copysign(twa, 1))
             # 2. bidirectional wave adjustment (head-sea penalty + calibrated surf gain)
@@ -73,11 +87,13 @@ class CurrentWaveIsoRouter(LinearBestIsoRouter):
             period = self.grib.get_wave_period_at(t, p[0], p[1])
             wfrom = self.grib.get_wave_dir_at(t, p[0], p[1])
             stw *= self._speed_factor(stw, hs, period, twa, math.degrees(brg), wfrom, surf_k)
+            if not (math.isfinite(stw) and stw > 0):
+                return ((p[0], p[1]), 0.0)
             # 3. advance through the water along the heading (nm = stw * dt)
             water_pos = utils.routage_point_distance(p[0], p[1], stw * dt_hours, brg)
             # 4. add current set/drift over the same step (vector sum, 1st order)
             set_deg, drift_kn = self.grib.get_current_at(t, p[0], p[1])
-            if drift_kn > 0:
+            if math.isfinite(drift_kn) and drift_kn > 0 and math.isfinite(set_deg):
                 water_pos = utils.routage_point_distance(
                     water_pos[0], water_pos[1], drift_kn * dt_hours, math.radians(set_deg))
             return (water_pos, stw)

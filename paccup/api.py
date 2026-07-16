@@ -248,7 +248,9 @@ def compute_compare(race, slug, boat_id, mode="era5", field=None, marine=None, p
     # physics="full" measures time-lost against the currents+waves optimal (the fair
     # benchmark) rather than the wind-only ideal. field/marine are the shared corridor
     # fields when the fleet refresher recomputes many boats at once; None => built here.
-    c = compare(DB, race, slug, boat_id, mode=mode, step_hours=1.0, grid_deg=1.0, wx_cache=WX,
+    # physics routing is ~3x heavier than wind; coarsen to 3h/1.5deg — validated to
+    # give the same time-lost (to the hour) as 1h/1deg while cutting compute ~3x.
+    c = compare(DB, race, slug, boat_id, mode=mode, step_hours=3.0, grid_deg=1.5, wx_cache=WX,
                 field=field, marine=marine, physics=physics)
     ns = c.not_started
     return {"boat": c.boat, "mode": mode, "physics": c.physics, "window": c.window,
@@ -271,7 +273,7 @@ def compute_fleet(race, mode="era5"):
     rows = []
     for slug, bid, name in boats:
         try:
-            c = compare(DB, race, slug, bid, mode=mode, step_hours=1.0, grid_deg=1.0, wx_cache=WX,
+            c = compare(DB, race, slug, bid, mode=mode, step_hours=3.0, grid_deg=1.5, wx_cache=WX,
                         physics="full")
             rows.append({"slug": slug, "boat": c.boat, "tcf": c.tcf,
                          "time_lost_h": round(c.time_lost_hours, 2),
