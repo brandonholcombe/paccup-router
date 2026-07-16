@@ -20,7 +20,7 @@ spec:
         # Image tag is mutable `latest`, so bump this on every code deploy: it
         # changes the pod spec, which is what makes ArgoCD roll the pod and pull
         # the freshly-built image. Value = the commit the image was built from.
-        paccup/deploy-commit: "c4a3dd2"
+        paccup/deploy-commit: "physics-perf"
     spec:
       initContainers:
         # seed the fleet polars + positions snapshot onto the volume on first
@@ -49,8 +49,8 @@ spec:
               value: "1"
             - name: PACCUP_POLL_INTERVAL
               value: "900"
-            - name: PACCUP_HEAVY_CONCURRENCY   # 2 heavy routes at once: one for the
-              value: "2"                        # warmer, one free for on-demand requests
+            - name: PACCUP_HEAVY_CONCURRENCY   # 3 heavy routes at once: physics compare
+              value: "3"                        # is costlier, so parallelize the fleet warm
             - name: PACCUP_OVERLAY_INTERVAL     # keep map overlays hot (< CACHE_TTL 1h)
               value: "1200"
           volumeMounts:
@@ -71,11 +71,11 @@ spec:
             failureThreshold: 6
           resources:
             requests:
-              cpu: "1"                # guaranteed core floor (was 500m -> CFS-throttled
-              memory: "1Gi"           # under node contention, ~9min/route)
+              cpu: "2"                # guaranteed floor; nudges onto the 6-core node
+              memory: "2Gi"
             limits:
-              cpu: "3"                # burst headroom for 2 concurrent heavy routes
-              memory: "3Gi"           # 2 in-flight isochrone fields fit comfortably
+              cpu: "6"                # burst headroom for 3 concurrent physics routes
+              memory: "4Gi"           # shared era5+marine corridor fields + routing
       volumes:
         - name: data
           persistentVolumeClaim:
