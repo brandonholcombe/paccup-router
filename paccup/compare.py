@@ -89,6 +89,10 @@ class Comparison:
     # settled reanalysis. forecast_frac is how much of the compared window that is.
     hindsight_horizon: Optional[int] = None
     forecast_frac: float = 0.0
+    # "wind" = pure wind+polar optimal; "full" = optimal also folds in ocean
+    # current + wave derating, so time-lost isolates crew/routing skill from
+    # unavoidable ocean drag (the fair benchmark).
+    physics: str = "wind"
 
     @property
     def extra_distance_nm(self) -> float:
@@ -109,7 +113,8 @@ class Comparison:
 
 def compare(db_path: str, race_code: str, boat_slug: str, boat_id: int,
             mode: str = "era5", step_hours: float = 3.0, grid_deg: float = 1.0,
-            wx_cache: str = "data/wx_cache", field=None) -> Comparison:
+            wx_cache: str = "data/wx_cache", field=None, marine=None,
+            physics: str = "wind") -> Comparison:
     conn = dbmod.connect(db_path)
     try:
         boat = conn.execute(
@@ -135,7 +140,8 @@ def compare(db_path: str, race_code: str, boat_slug: str, boat_id: int,
     if len(seg) < 2 or t_end <= t_start:
         return Comparison(boat=boat["name"], mode=mode, window=(int(t_start), int(t_end)),
                           actual_distance_nm=0.0, optimal_distance_nm=0.0,
-                          actual_hours=0.0, optimal_hours=0.0, tcf=tcf, not_started=True)
+                          actual_hours=0.0, optimal_hours=0.0, tcf=tcf, not_started=True,
+                          physics=physics)
 
     start_pos = _interp_at(track_ts, t_start)
     end_pos = (track_ts[-1][0], track_ts[-1][1])
@@ -149,7 +155,7 @@ def compare(db_path: str, race_code: str, boat_slug: str, boat_id: int,
     start_dt = dt.datetime.fromtimestamp(t_start, dt.timezone.utc)
     opt = plan_route(boat_slug, boat["name"], start_pos, start_dt, end_pos,
                      mode=mode, step_hours=step_hours, grid_deg=grid_deg,
-                     wx_cache=wx_cache, field=field)
+                     wx_cache=wx_cache, field=field, marine=marine, physics=physics)
     opt_ts = [(p.lat, p.lon, p.at) for p in opt.points]
 
     actual_dist = _path_len([(la, lo) for la, lo, _ in actual_seg])
@@ -190,4 +196,5 @@ def compare(db_path: str, race_code: str, boat_slug: str, boat_id: int,
         hindsight_horizon=opt.hindsight_horizon,
         forecast_frac=(round(sum(1 for _, _, at in opt_ts if at > opt.hindsight_horizon)
                              / len(opt_ts), 3) if opt.hindsight_horizon and opt_ts else 0.0),
+        physics=physics,
     )

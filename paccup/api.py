@@ -214,7 +214,7 @@ def tracks(race: str):
 # Each returns a plain dict and has a stable cache key, so the background
 # refresher can warm the very same file an endpoint reads.
 def key_optimal(race, slug, mode, origin): return f"optimal_{race}_{slug}_{mode}_{origin}"
-def key_compare(race, slug, mode): return f"compare_{race}_{slug}_{mode}"
+def key_compare(race, slug, mode, physics="full"): return f"compare_{race}_{slug}_{mode}_{physics}"
 def key_fleet(race, mode): return f"fleet_{race}_{mode}"
 def key_weather(race, mode): return f"weather_{race}_{mode}"
 def key_rolling(race, slug, cad, physics="wind"): return f"rolling_{race}_{slug}_c{cad}_{physics}"
@@ -244,10 +244,15 @@ def compute_optimal(race, slug, boat_id, mode="gfs", origin="current", field=Non
             "steps": r.steps, "critical": r.critical}
 
 
-def compute_compare(race, slug, boat_id, mode="era5", field=None):
-    c = compare(DB, race, slug, boat_id, mode=mode, step_hours=1.0, grid_deg=1.0, wx_cache=WX, field=field)
+def compute_compare(race, slug, boat_id, mode="era5", field=None, marine=None, physics="full"):
+    # physics="full" measures time-lost against the currents+waves optimal (the fair
+    # benchmark) rather than the wind-only ideal. field/marine are the shared corridor
+    # fields when the fleet refresher recomputes many boats at once; None => built here.
+    c = compare(DB, race, slug, boat_id, mode=mode, step_hours=1.0, grid_deg=1.0, wx_cache=WX,
+                field=field, marine=marine, physics=physics)
     ns = c.not_started
-    return {"boat": c.boat, "mode": mode, "window": c.window, "tcf": c.tcf, "not_started": ns,
+    return {"boat": c.boat, "mode": mode, "physics": c.physics, "window": c.window,
+            "tcf": c.tcf, "not_started": ns,
             "actual_distance_nm": c.actual_distance_nm, "optimal_distance_nm": c.optimal_distance_nm,
             "actual_hours": c.actual_hours, "optimal_hours": c.optimal_hours,
             "time_lost_hours": None if ns else round(c.time_lost_hours, 2),
@@ -266,7 +271,8 @@ def compute_fleet(race, mode="era5"):
     rows = []
     for slug, bid, name in boats:
         try:
-            c = compare(DB, race, slug, bid, mode=mode, step_hours=1.0, grid_deg=1.0, wx_cache=WX)
+            c = compare(DB, race, slug, bid, mode=mode, step_hours=1.0, grid_deg=1.0, wx_cache=WX,
+                        physics="full")
             rows.append({"slug": slug, "boat": c.boat, "tcf": c.tcf,
                          "time_lost_h": round(c.time_lost_hours, 2),
                          "corr_h": round(c.corrected_time_lost_hours, 2)
@@ -484,23 +490,40 @@ async def _maybe_start_poller():
     import asyncio
     interval = int(os.environ.get("PACCUP_POLL_INTERVAL", "900"))
     warm_rolling = os.environ.get("PACCUP_WARM_ROLLING", "1") != "0"
-    from .refresh import warm_fleet_pass
+    from .refresh import refresh_once, warm_rolling_fleet
 
-    async def loop():
-        first = True
+    async def _run(fn):
+        return await asyncio.get_event_loop().run_in_executor(None, fn)
+
+    # Position + standings refresh — fast, on its own cadence. MUST stay decoupled
+    # from the multi-hour rolling grind below: when they shared one pass, "last data
+    # received" went stale for hours, because positions could only advance as fast
+    # as a whole-fleet rolling pass finished.
+    async def refresh_loop():
         while True:
             try:
-                await asyncio.get_event_loop().run_in_executor(
-                    None, lambda: warm_fleet_pass(rolling=warm_rolling))
+                await _run(refresh_once)
             except Exception as e:  # never let the warmer kill the app
-                print(f"[warmer] {e}")
-            # the first full pass is heavy (whole-fleet rolling); after it's warm,
-            # settle into the poll interval
-            await asyncio.sleep(15 if first else interval)
-            first = False
+                print(f"[warmer] refresh failed: {e}")
+            await asyncio.sleep(interval)
 
-    asyncio.create_task(loop())
-    print(f"[warmer] background fleet warm every {interval}s (rolling={warm_rolling})")
+    # Whole-fleet rolling optimal — the heavy grind. Runs independently so it never
+    # blocks the position refresh above. A pass can take hours; that's fine now.
+    async def rolling_loop():
+        while True:
+            try:
+                n = await _run(warm_rolling_fleet)
+                if n:
+                    print(f"[warm] rolling fleet warmed {n} boat/modes")
+            except Exception as e:
+                print(f"[warmer] rolling failed: {e}")
+            await asyncio.sleep(interval)
+
+    asyncio.create_task(refresh_loop())
+    if warm_rolling:
+        asyncio.create_task(rolling_loop())
+    print(f"[warmer] refresh every {interval}s; rolling grind "
+          f"{'on' if warm_rolling else 'off'} (independent loops)")
 
 
 # The map overlays (wind/temp/pressure + ocean current) are cheap and change slowly,
