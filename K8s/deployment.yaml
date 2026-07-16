@@ -20,8 +20,17 @@ spec:
         # Image tag is mutable `latest`, so bump this on every code deploy: it
         # changes the pod spec, which is what makes ArgoCD roll the pod and pull
         # the freshly-built image. Value = the commit the image was built from.
-        paccup/deploy-commit: "physics-perf"
+        paccup/deploy-commit: "terraria-tol"
     spec:
+      # The only node with spare cores is the 6-core box reserved for the Terraria
+      # game server (taint dedicated=terraria:NoSchedule). Tolerate it so the pod
+      # can land there — the physics fleet-warm needs the CPU, and the 2-core nodes
+      # can't fit this pod's request. (Approved to co-locate with Terraria.)
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: terraria
+          effect: NoSchedule
       initContainers:
         # seed the fleet polars + positions snapshot onto the volume on first
         # boot; -n never clobbers runtime data (positions.db, caches) on restart.
