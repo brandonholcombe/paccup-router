@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import os
 import time
 
@@ -22,7 +23,7 @@ import numpy as np
 from . import api  # compute_* funcs, cache keys, warm(), paths
 from . import db as dbmod
 from .ingest import ingest_race
-from .weather import OpenMeteoSource
+from .weather import OpenMeteoSource, OpenMeteoMarineSource
 
 RACE = api.RACE
 DB = api.DB
@@ -31,10 +32,13 @@ STATE = os.path.join(api.CACHE, "refresh_state.json")
 
 
 def _corridor_fields():
-    """One GFS and one ERA5 field over the whole course, shared by every boat.
+    """One GFS, one ERA5, and one marine field over the whole course, shared by
+    every boat.
 
-    This is the fix for per-boat weather fetching: a recompute makes exactly two
-    Open-Meteo requests instead of one per boat, so the poller doesn't rate-limit.
+    This is the fix for per-boat weather fetching: a recompute makes a few
+    Open-Meteo requests instead of a set per boat, so the poller doesn't
+    rate-limit. The marine field (current + waves over the sailed window) is what
+    the physics-based ``compare`` measures time-lost against.
     """
     conn = dbmod.connect(DB)
     marks = conn.execute("SELECT lat, lon FROM course_marks WHERE race_code=? ORDER BY seq",
@@ -44,11 +48,17 @@ def _corridor_fields():
     lats = [m["lat"] for m in marks]; lons = [m["lon"] for m in marks]
     lat0, lat1, lon0, lon1 = min(lats) - 5, max(lats) + 5, min(lons) - 5, max(lons) + 5
     now = dt.datetime.now(dt.timezone.utc)
+    gun_dt = dt.datetime.fromtimestamp(gun, dt.timezone.utc)
     gfs = OpenMeteoSource("gfs", cache_dir=api.WX).load_field(
         lat0, lon0, lat1, lon1, now, now + dt.timedelta(days=16), step_deg=1.5)
     era5 = OpenMeteoSource("era5", cache_dir=api.WX).load_field(
-        lat0, lon0, lat1, lon1, dt.datetime.fromtimestamp(gun, dt.timezone.utc), now, step_deg=1.0)
-    return gfs, era5
+        lat0, lon0, lat1, lon1, gun_dt, now, step_deg=1.0)
+    # marine history back to the earliest gun; the compare route is entirely in the
+    # past, so only a small forecast window is needed forward of "now".
+    past_days = max(1, math.ceil((now - gun_dt).total_seconds() / 86400) + 1)
+    marine = OpenMeteoMarineSource(cache_dir=api.WX, past_days=past_days).load_field(
+        lat0, lon0, lat1, lon1, gun_dt, now, step_deg=1.0, forecast_days=2)
+    return gfs, era5, marine
 
 
 def _weather_slice(field):
@@ -181,11 +191,11 @@ def refresh_once(recompute: bool = True, yb_min_interval: int = 600) -> dict:
     wx_error = None
     if to_do and recompute:
         try:
-            gfs, era5 = _corridor_fields()      # one GFS + one ERA5 fetch, shared
+            gfs, era5, marine = _corridor_fields()   # shared GFS + ERA5 + marine
         except Exception as e:
             # weather unavailable (e.g. Open-Meteo 429) — skip recompute this pass,
             # leave every boat's boat_at unchanged so they retry next cycle.
-            gfs = era5 = None
+            gfs = era5 = marine = None
             wx_error = str(e)
             print(f"[refresh] weather fetch failed, skipping recompute: {e}")
         if gfs is not None:
@@ -194,7 +204,8 @@ def refresh_once(recompute: bool = True, yb_min_interval: int = 600) -> dict:
                     api.warm(api.key_optimal(RACE, slug, "gfs", "current"),
                              api.compute_optimal(RACE, slug, bid, "gfs", "current", field=gfs))
                     api.warm(api.key_compare(RACE, slug, "era5"),
-                             api.compute_compare(RACE, slug, bid, "era5", field=era5))
+                             api.compute_compare(RACE, slug, bid, "era5", field=era5,
+                                                 marine=marine, physics="full"))
                     new_at[str(bid)] = boat_now[bid]   # mark this boat routed up to here
                     recomputed.append(slug)
                 except Exception as e:
