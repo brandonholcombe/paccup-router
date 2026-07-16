@@ -16,6 +16,11 @@ spec:
     metadata:
       labels:
         app: paccup-router
+      annotations:
+        # Image tag is mutable `latest`, so bump this on every code deploy: it
+        # changes the pod spec, which is what makes ArgoCD roll the pod and pull
+        # the freshly-built image. Value = the commit the image was built from.
+        paccup/deploy-commit: "c4a3dd2"
     spec:
       initContainers:
         # seed the fleet polars + positions snapshot onto the volume on first
