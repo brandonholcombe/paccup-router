@@ -17,6 +17,7 @@ import datetime as dt
 import json
 import math
 import os
+import time as _time
 from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
@@ -151,6 +152,12 @@ def _course_endpoints(conn, race_code: str):
     return (marks[0]["lat"], marks[0]["lon"]), (marks[-1]["lat"], marks[-1]["lon"])
 
 
+class RouteTimeout(Exception):
+    """A route exceeded its wall-clock deadline — the isochrone frontier blew up
+    (data-dependent on long routes). Callers catch this and fall back to a cheaper
+    route (e.g. wind-only) rather than let one boat stall the whole fleet warm."""
+
+
 def plan_route(boat_slug: str, boat_name: str,
                start_pos, start_dt: dt.datetime, dest,
                mode: str = "gfs", step_hours: float = 3.0, grid_deg: float = 1.0,
@@ -159,6 +166,8 @@ def plan_route(boat_slug: str, boat_name: str,
                field: Optional[WeatherField] = None,
                marine: Optional[MarineField] = None,
                physics: str = "wind",
+               min_increase: Optional[float] = None,
+               deadline_s: Optional[float] = None,
                annotate: bool = True) -> OptimalRoute:
     """Route from ``start_pos`` at ``start_dt`` to ``dest`` under ``mode`` weather.
 
@@ -211,19 +220,51 @@ def plan_route(boat_slug: str, boat_name: str,
     pv, lv = _land_validity(start_pos, dest)
     routing = Routing(router_cls, polar, track, grib, start_dt,
                       point_validity=pv, line_validity=lv)
+    # Prune the isochrone frontier more aggressively on long routes. The default
+    # 10nm min-increase lets the frontier explode on multi-thousand-nm routes (some
+    # boats took 10-20 min vs ~30s), which stalled the fleet warm. A coarser prune
+    # bounds the frontier for a negligible change in the hours-scale time-lost.
+    if min_increase is not None:
+        try:
+            routing.algorithm.set_param_value("min_increase", float(min_increase))
+        except Exception:
+            pass
 
     result = OptimalRoute(boat=boat_name, mode=mode, start=tuple(start_pos), finish=tuple(dest))
     steps = 0
-    max_steps = 4000
+    # Bound the step count to the loaded field's time span: a route can't usefully
+    # sail past the weather we have, so once it would step beyond the field horizon
+    # there's nothing left to optimise. This stops a non-converging route (one that
+    # never reaches the destination) from grinding all the way to the 4000-step
+    # backstop and stalling the whole fleet warm behind it.
+    try:
+        field_hours = (float(field_.times[-1]) - start_dt.timestamp()) / 3600.0
+        max_steps = min(4000, max(20, int(field_hours / step_hours) + 10))
+    except Exception:
+        max_steps = 4000
+    _deadline = (_time.monotonic() + deadline_s) if deadline_s else None
     try:
         while not routing.end and steps < max_steps:
             routing.step(step_hours)
             steps += 1
+            # hard wall-clock bound: pruning cuts the frontier explosion but can't
+            # guarantee it (it's data-dependent), so this stops a rare runaway route
+            # from stalling the fleet warm. The caller retries with a cheaper route.
+            if _deadline is not None and steps % 4 == 0 and _time.monotonic() > _deadline:
+                raise RouteTimeout(f"{boat_name}: route exceeded {deadline_s:.0f}s")
     except RoutingNoWindError:
         # sailed past the loaded field's time/space horizon — keep best path so far
         pass
+    except (AttributeError, IndexError):
+        # weatherrouting crashes (lastlog.isochrones on None) when a route sails out
+        # of the loaded field's scope mid-run — same meaning as hitting the horizon.
+        # Keep whatever best path we have rather than let one boat kill the pass.
+        pass
 
-    path = routing.get_current_best_path()
+    try:
+        path = routing.get_current_best_path()
+    except Exception:
+        path = []
     for p in path:
         row = p.to_list() if hasattr(p, "to_list") else p
         # IsoPoint.to_list() -> [lat, lon, prev_idx, time, twd(rad), tws(kt), speed(kt), brg, ...]

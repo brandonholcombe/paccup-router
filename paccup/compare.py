@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
 from . import db as dbmod
-from .router import plan_route
+from .router import plan_route, RouteTimeout
 
 R_NM = 3440.065
 _FLEET_INDEX = os.path.join(os.path.dirname(__file__), "..", "data", "fleet_index.json")
@@ -114,7 +114,7 @@ class Comparison:
 def compare(db_path: str, race_code: str, boat_slug: str, boat_id: int,
             mode: str = "era5", step_hours: float = 3.0, grid_deg: float = 1.0,
             wx_cache: str = "data/wx_cache", field=None, marine=None,
-            physics: str = "wind") -> Comparison:
+            physics: str = "wind", min_increase=None, deadline_s=None) -> Comparison:
     conn = dbmod.connect(db_path)
     try:
         boat = conn.execute(
@@ -153,9 +153,26 @@ def compare(db_path: str, race_code: str, boat_slug: str, boat_id: int,
 
     # optimal route between the same endpoints under the same (reanalysis) weather
     start_dt = dt.datetime.fromtimestamp(t_start, dt.timezone.utc)
-    opt = plan_route(boat_slug, boat["name"], start_pos, start_dt, end_pos,
-                     mode=mode, step_hours=step_hours, grid_deg=grid_deg,
-                     wx_cache=wx_cache, field=field, marine=marine, physics=physics)
+    physics_used = physics
+    try:
+        opt = plan_route(boat_slug, boat["name"], start_pos, start_dt, end_pos,
+                         mode=mode, step_hours=step_hours, grid_deg=grid_deg,
+                         wx_cache=wx_cache, field=field, marine=marine, physics=physics,
+                         min_increase=min_increase, deadline_s=deadline_s)
+    except RouteTimeout:
+        # the physics frontier blew up for this boat (data-dependent). Fall back to
+        # the wind optimal — fast and accurate, just a different benchmark — so we
+        # still get a real corrected-time instead of stalling the fleet warm.
+        if physics != "full":
+            raise
+        physics_used = "wind_fallback"
+        # bound the fallback too: if even the wind route blows up, let RouteTimeout
+        # propagate so the caller skips this boat this pass (retried next) rather
+        # than grind unbounded.
+        opt = plan_route(boat_slug, boat["name"], start_pos, start_dt, end_pos,
+                         mode=mode, step_hours=step_hours, grid_deg=grid_deg,
+                         wx_cache=wx_cache, field=field, marine=None, physics="wind",
+                         min_increase=min_increase, deadline_s=deadline_s)
     opt_ts = [(p.lat, p.lon, p.at) for p in opt.points]
 
     actual_dist = _path_len([(la, lo) for la, lo, _ in actual_seg])
@@ -196,5 +213,5 @@ def compare(db_path: str, race_code: str, boat_slug: str, boat_id: int,
         hindsight_horizon=opt.hindsight_horizon,
         forecast_frac=(round(sum(1 for _, _, at in opt_ts if at > opt.hindsight_horizon)
                              / len(opt_ts), 3) if opt.hindsight_horizon and opt_ts else 0.0),
-        physics=physics,
+        physics=physics_used,
     )

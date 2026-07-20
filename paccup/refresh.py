@@ -199,7 +199,13 @@ def refresh_once(recompute: bool = True, yb_min_interval: int = 600) -> dict:
             wx_error = str(e)
             print(f"[refresh] weather fetch failed, skipping recompute: {e}")
         if gfs is not None:
-            for slug, bid, name in to_do:
+            # Recompute boats serially. Threads don't help here — the isochrone
+            # routing is pure-Python CPU-bound, so a thread pool just time-slices one
+            # core (GIL) and each boat runs slower with no throughput gain. Each boat
+            # is bounded (min_increase prune + wall-clock deadline -> wind fallback),
+            # so a slow boat delays but doesn't stall the pass. Publish standings as
+            # we go so the table fills progressively rather than all-at-once.
+            for i, (slug, bid, name) in enumerate(to_do):
                 try:
                     api.warm(api.key_optimal(RACE, slug, "gfs", "current"),
                              api.compute_optimal(RACE, slug, bid, "gfs", "current", field=gfs))
@@ -211,6 +217,10 @@ def refresh_once(recompute: bool = True, yb_min_interval: int = 600) -> dict:
                 except Exception as e:
                     print(f"[refresh] {slug}: recompute failed: {e}")  # leave boat_at -> retry
                     failed.append(slug)
+                # refresh the fleet/standings cache every few boats so the table fills
+                # in progressively during a long pass instead of only at the end.
+                if (i + 1) % 5 == 0:
+                    api.warm(api.key_fleet(RACE, "era5"), _rebuild_fleet_rows(fleet))
             # standings/fleet reflect all boats (fresh + previously cached), weather refreshed
             api.warm(api.key_fleet(RACE, "era5"), _rebuild_fleet_rows(fleet))
             api.warm(api.key_weather(RACE, "gfs"), _weather_slice(gfs))

@@ -250,8 +250,13 @@ def compute_compare(race, slug, boat_id, mode="era5", field=None, marine=None, p
     # fields when the fleet refresher recomputes many boats at once; None => built here.
     # physics routing is ~3x heavier than wind; coarsen to 3h/1.5deg — validated to
     # give the same time-lost (to the hour) as 1h/1deg while cutting compute ~3x.
+    # min_increase=40 prunes the isochrone frontier (bounds the explosion that made
+    # some boats take 10-20min); deadline_s is a hard backstop -> wind fallback for
+    # the rare route that still blows up (data-dependent), so one boat can't stall
+    # the whole fleet warm.
     c = compare(DB, race, slug, boat_id, mode=mode, step_hours=3.0, grid_deg=1.5, wx_cache=WX,
-                field=field, marine=marine, physics=physics)
+                field=field, marine=marine, physics=physics,
+                min_increase=40.0, deadline_s=120.0)
     ns = c.not_started
     return {"boat": c.boat, "mode": mode, "physics": c.physics, "window": c.window,
             "tcf": c.tcf, "not_started": ns,
@@ -274,7 +279,7 @@ def compute_fleet(race, mode="era5"):
     for slug, bid, name in boats:
         try:
             c = compare(DB, race, slug, bid, mode=mode, step_hours=3.0, grid_deg=1.5, wx_cache=WX,
-                        physics="full")
+                        physics="full", min_increase=40.0, deadline_s=120.0)
             rows.append({"slug": slug, "boat": c.boat, "tcf": c.tcf,
                          "time_lost_h": round(c.time_lost_hours, 2),
                          "corr_h": round(c.corrected_time_lost_hours, 2)
