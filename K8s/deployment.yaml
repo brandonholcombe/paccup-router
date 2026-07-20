@@ -20,7 +20,7 @@ spec:
         # Image tag is mutable `latest`, so bump this on every code deploy: it
         # changes the pod spec, which is what makes ArgoCD roll the pod and pull
         # the freshly-built image. Value = the commit the image was built from.
-        paccup/deploy-commit: "terraria-tol"
+        paccup/deploy-commit: "physics-pruned"
     spec:
       # The only node with spare cores is the 6-core box reserved for the Terraria
       # game server (taint dedicated=terraria:NoSchedule). Tolerate it so the pod
